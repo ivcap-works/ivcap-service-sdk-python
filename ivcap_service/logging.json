@@ -24,6 +24,9 @@
     "app": {
       "level": "DEBUG"
     },
+    "app.request": {
+      "level": "INFO"
+    },
     "event": {
       "level": "DEBUG"
     },
