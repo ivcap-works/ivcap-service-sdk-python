@@ -27,6 +27,9 @@
     "app.request": {
       "level": "INFO"
     },
+    "app.httpx": {
+      "level": "INFO"
+    },
     "event": {
       "level": "DEBUG"
     },
