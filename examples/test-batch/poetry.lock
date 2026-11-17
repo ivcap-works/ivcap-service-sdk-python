@@ -709,14 +709,14 @@ yarl = ">=1.22.0"
 
 [[package]]
 name = "ivcap-service"
-version = "0.6.26"
+version = "0.7.5"
 description = "SDK library for building services for the IVCAP platform"
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "ivcap_service-0.6.26-py3-none-any.whl", hash = "sha256:a675a4a24ae5487b9b212a31763c0dfcc90145039b0b16bf8b14b95d1e4d52c9"},
-    {file = "ivcap_service-0.6.26.tar.gz", hash = "sha256:310f4ebb168e49bc9128894cfa3ad45841ba4da5af389a64802468c9300610e7"},
+    {file = "ivcap_service-0.7.5-py3-none-any.whl", hash = "sha256:101d232cef3016b91429a3d7e50affac9802def447b9cf614fe0a9fd456b5ad8"},
+    {file = "ivcap_service-0.7.5.tar.gz", hash = "sha256:2b63d5643cf0f30547e639f38845f2e808110b35dc6f64426743d8ed1ab5a3a2"},
 ]
 
 [package.dependencies]
@@ -1969,4 +1969,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4.0"
-content-hash = "ae2b9a093cc2bb4c43d536ecb6fab4995f711281ce62e587d6c2ba4f1986acf5"
+content-hash = "070309a2de0626884bf70de2284e36c3394d16b8ffe3185ba12a827c31ccd9fa"

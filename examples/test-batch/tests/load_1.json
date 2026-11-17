@@ -3,7 +3,8 @@
   "in-content-type": "application/json",
   "in-content": {
     "consume_cpu": {
-      "duration_seconds": 2,
+      "duration_seconds": 20,
+      "progress_interval_seconds": 2,
       "target_cpu_percent": 60
     }
   }
