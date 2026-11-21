@@ -12,6 +12,13 @@ from typing import Any
 LOGGING_CONFIG = {}
 
 
+class SuppressSidecarEventsFilter(logging.Filter):
+    """Drop httpx INFO lines for the sidecar event posts (`.../events/<job_id>`)."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        return "/events/" not in record.getMessage()
+
+
 def getLogger(name: str) -> logging.Logger:
     return logging.getLogger(name)
 

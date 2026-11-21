@@ -14,6 +14,11 @@
       "stream": "ext://sys.stderr"
     }
   },
+  "filters": {
+    "suppress_sidecar_events": {
+      "()": "ivcap_service.logger.SuppressSidecarEventsFilter"
+    }
+  },
   "root": {
     "level": "INFO",
     "handlers": [
@@ -29,6 +34,12 @@
     },
     "app.httpx": {
       "level": "INFO"
+    },
+    "httpx": {
+      "level": "INFO",
+      "filters": [
+        "suppress_sidecar_events"
+      ]
     },
     "event": {
       "level": "DEBUG"

@@ -18,7 +18,7 @@ run:
 	env VERSION=$(VERSION) \
 		PYTHONPATH="" \
 		IVCAP_BASE_URL="http://ivcap.local" \
-		poetry run python ${PROJECT_DIR}/batch_service.py --test-file ${PROJECT_DIR}/tests/load_1.json
+		poetry run python ${PROJECT_DIR}/batch_service.py --test-file ${PROJECT_DIR}/tests/load_1.json --test-without-sidecar
 
 run-with-proxy:
 	env VERSION=$(VERSION) PYTHONPATH="" \
@@ -27,10 +27,11 @@ run-with-proxy:
 		http_proxy=${HTTP_PROXY} \
 		python ${PROJECT_DIR}/batch_service.py
 
-REQUEST_FILE=${PROJECT_DIR}/tests/req_1.json
+REQUEST_FILE=${PROJECT_DIR}/tests/load_1.json
 
 test-ivcap-stream:
-	poetry ivcap job-exec ${REQUEST_FILE} -- --stream
+	jq '.["in-content"]' ${REQUEST_FILE} > /tmp/test-batch-in-content.json
+	poetry ivcap job-exec /tmp/test-batch-in-content.json -- --stream
 
 IVCAP_URL=$(shell ivcap context get url)
 test-ivcap:
