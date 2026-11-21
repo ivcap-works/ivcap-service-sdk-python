@@ -25,6 +25,7 @@ from ivcap_service import with_schema
 from .artifact import ArtifactResult, ArtifactTester
 from .call import CallTester
 from .consume_compute import ConsumeComputeResult, ConsumeComputeTester
+from .dataset import DatasetResult, DatasetTester
 from .events import EventResult, EventTester
 from .llm import LlmResult, LlmTester
 from .wordle import WordleResult, WordleTester
@@ -56,6 +57,10 @@ class Request(BaseModel):
         None,
         description="Optionally emit a number of progress events",
     )
+    dataset: DatasetTester | None = Field(
+        None,
+        description="Optionally return the content of a named file from the dataset directory ($DATASET_DIR, default /dataset)",
+    )
 
 
 @with_schema("urn:sd:schema:batch-tester.1")
@@ -66,9 +71,7 @@ class Result(BaseModel):
     consume_result: ConsumeComputeResult | None = Field(
         None, description="result of executing the 'consume_cpu' CPU load test"
     )
-    call_result: dict | None = Field(
-        None, description="result of executing the 'call'"
-    )
+    call_result: dict | None = Field(None, description="result of executing the 'call'")
     llm_result: LlmResult | None = Field(
         None, description="result of executing the 'llm'"
     )
@@ -81,4 +84,6 @@ class Result(BaseModel):
     event_result: EventResult | None = Field(
         None, description="result of executing the 'events' test"
     )
-
+    dataset_result: DatasetResult | None = Field(
+        None, description="result of executing the 'dataset' read"
+    )

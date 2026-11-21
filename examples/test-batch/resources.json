@@ -6,5 +6,9 @@
   "requests": {
     "cpu": "500m",
     "memory": "1Gi"
-  }
+  },
+  "scratch": {
+    "size": "1Gi"
+  },
+  "dataset": "test"
 }

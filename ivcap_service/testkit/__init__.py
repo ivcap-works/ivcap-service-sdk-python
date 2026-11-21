@@ -17,6 +17,7 @@ duplicate this code or depend on the 'examples/' tree.
 Each sub-test lives in its own module, declaring both its request model
 and its worker function together:
     - 'models' - top-level Request/Result Pydantic models
+    - 'dataset' - read a named file from '$DATASET_DIR' ('req.dataset')
     - 'consume_compute' - CPU load test ('req.consume_cpu')
     - 'call' - generic HTTP call ('req.call')
     - 'llm' - LLM completion call ('req.llm')
@@ -40,6 +41,7 @@ from .artifact import (
 )
 from .call import CallTester, make_request
 from .consume_compute import ConsumeComputeResult, ConsumeComputeTester, consume_compute
+from .dataset import DatasetResult, DatasetTester, get_dataset
 from .events import EventResult, EventTester, send_events
 from .llm import ChatMessage, LlmResult, LlmTester, completion
 from .models import Request, Result
@@ -54,6 +56,8 @@ __all__ = [
     "ChatMessage",
     "ConsumeComputeResult",
     "ConsumeComputeTester",
+    "DatasetResult",
+    "DatasetTester",
     "EventResult",
     "EventTester",
     "LlmResult",
@@ -64,6 +68,7 @@ __all__ = [
     "WordleTester",
     "process_job",
     "consume_compute",
+    "get_dataset",
     "make_request",
     "completion",
     "handle_artifact",
@@ -91,6 +96,8 @@ def process_job(req: Request, ctxt: JobContext) -> Result:
       by a built-in AI solver.
     - 'events': runs 'send_events()' to emit a configurable number of
       progress events.
+    - 'dataset': runs 'get_dataset()' to return the content of a named file
+      from the dataset directory ('$DATASET_DIR', default '/dataset').
 
     If none of the optional sections are provided, the job simply completes
     (echoing back 'req.echo' if set).
@@ -118,6 +125,9 @@ def process_job(req: Request, ctxt: JobContext) -> Result:
 
     if req.events is not None:
         result.event_result = send_events(req.events, ctxt)
+
+    if req.dataset is not None:
+        result.dataset_result = get_dataset(req.dataset, ctxt)
 
     result.run_time = time.time() - start_time
     result.msg = f"job finished after {result.run_time} sec"
