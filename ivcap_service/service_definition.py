@@ -47,6 +47,10 @@ class Resources(BaseModel):
     limits: ResourceRequirements = Field(default_factory=ResourceRequirements)
     requests: ResourceRequirements = Field(default_factory=ResourceRequirements)
     scratch: Scratch | None = None
+    dataset: str | None = Field(
+        default=None,
+        description="name of the dataset to mount read-only at /dataset",
+    )
 
 
 class BatchController(BaseModel):

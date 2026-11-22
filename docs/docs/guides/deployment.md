@@ -44,12 +44,12 @@ export OTEL_EXPORTER_OTLP_PROTOCOL="http/protobuf"
 python my_service.py --print-service-description
 ```
 
-To test locally without a reachable sidecar, add `--test-without-sidecar`
+To test locally without a reachable sidecar, add `--without-sidecar`
 (typically combined with `--test-file`) so events/results delivery attempts
 are silently skipped instead of retrying/warning:
 
 ```bash
-python my_service.py --test-file job.json --test-without-sidecar
+python my_service.py --test-file job.json --without-sidecar
 ```
 
 ### Production Environment

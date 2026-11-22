@@ -30,7 +30,7 @@ result_callback: OnResultF | None = None
 # When True, `push_result()` and `SidecarReporter._send()` silently skip any
 # attempt to actually deliver events/results to the sidecar (no HTTP call,
 # no retries, no warnings). Useful for local testing (e.g. via
-# `--test-without-sidecar` / `--test-file`) without requiring a reachable
+# `--without-sidecar` / `--test-file`) without requiring a reachable
 # `IVCAP_BASE_URL` / sidecar endpoint.
 _sidecar_delivery_disabled = False
 

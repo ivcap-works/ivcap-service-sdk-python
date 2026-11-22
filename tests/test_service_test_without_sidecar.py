@@ -3,7 +3,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file. See the AUTHORS file for names of contributors.
 #
-"""End-to-end test for the `--test-without-sidecar` CLI flag."""
+"""End-to-end test for the `--without-sidecar` CLI flag."""
 
 import json
 
@@ -40,10 +40,47 @@ def _worker(req: Req, ctxt: JobContext) -> Res:
     return Res(value=req.value.upper())
 
 
-def test_test_without_sidecar_flag_disables_delivery(
+@pytest.mark.parametrize("env_value", ["1", "true", "YES"])
+def test_without_sidecar_env_disables_delivery(
+    tmp_path, monkeypatch: pytest.MonkeyPatch, env_value: str
+):
+    """IVCAP_WITHOUT_SIDECAR must have the same effect as --without-sidecar."""
+
+    monkeypatch.setenv("IVCAP_BASE_URL", "http://ivcap.local")
+    monkeypatch.setenv("IVCAP_WITHOUT_SIDECAR", env_value)
+
+    job_file = tmp_path / "job.json"
+    job_file.write_text(
+        json.dumps(
+            {
+                "id": "urn:ivcap:job:test-2",
+                "in-content-type": "application/json",
+                "in-content": {"value": "hello"},
+            }
+        )
+    )
+
+    monkeypatch.setattr(
+        ivcap_mod.httpx,
+        "post",
+        lambda *a, **kw: pytest.fail("httpx.post should not have been called"),
+    )
+    monkeypatch.setattr("sys.argv", ["batch_service.py", "--test-file", str(job_file)])
+
+    service = Service(
+        name="Test Service",
+        contact=ServiceContact(name="Test", email="test@example.com"),
+    )
+
+    start_batch_service(service, _worker)
+
+    assert is_sidecar_delivery_disabled() is True
+
+
+def test_without_sidecar_flag_disables_delivery(
     tmp_path, monkeypatch: pytest.MonkeyPatch
 ):
-    """Running with --test-file --test-without-sidecar must never attempt any
+    """Running with --test-file --without-sidecar must never attempt any
     HTTP call to the sidecar, even though IVCAP_BASE_URL is configured."""
 
     monkeypatch.setenv("IVCAP_BASE_URL", "http://ivcap.local")
@@ -74,7 +111,7 @@ def test_test_without_sidecar_flag_disables_delivery(
             "batch_service.py",
             "--test-file",
             str(job_file),
-            "--test-without-sidecar",
+            "--without-sidecar",
         ],
     )
 

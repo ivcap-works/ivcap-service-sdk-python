@@ -5,6 +5,7 @@
 #
 
 import argparse
+import json
 import os
 import sys
 import time
@@ -351,16 +352,19 @@ def start_batch_service(
         help="Print tool description to stdout",
     )
     parser.add_argument(
-        "--test-file", type=str, help="path to job file for testing service"
+        "--test-file",
+        type=str,
+        help="path to job file for testing service, or '-' to read the job from stdin",
     )
     parser.add_argument(
-        "--test-without-sidecar",
+        "--without-sidecar",
         action="store_true",
         help=(
             "Silently drop any attempt to deliver events or results to the "
             "sidecar (no HTTP calls, no retries, no warnings). Useful for "
             "local testing (typically together with --test-file) without a "
-            "reachable IVCAP_BASE_URL/sidecar."
+            "reachable IVCAP_BASE_URL/sidecar. Can also be set via the "
+            "IVCAP_WITHOUT_SIDECAR environment variable."
         ),
     )
 
@@ -383,10 +387,16 @@ def start_batch_service(
         f"{service_description.name} - {os.getenv('VERSION')} - v{get_version()}"
     )
 
-    if args.test_without_sidecar:
+    env_without_sidecar = os.getenv("IVCAP_WITHOUT_SIDECAR", "").strip().lower() in (
+        "1",
+        "true",
+        "yes",
+        "y",
+        "on",
+    )
+    if args.without_sidecar or env_without_sidecar:
         logger.info(
-            "--test-without-sidecar set - events/results will not be delivered "
-            "to the sidecar"
+            "without-sidecar set - events/results will not be delivered to the sidecar"
         )
         set_sidecar_delivery_disabled(True)
 
@@ -416,7 +426,11 @@ def start_batch_service(
     if args.test_file is not None:
         from .utils import file_to_json
 
-        job = file_to_json(args.test_file)
+        job = (
+            json.load(sys.stdin)
+            if args.test_file == "-"
+            else file_to_json(args.test_file)
+        )
         job_id = job.get("id", "unknown_job_id")
         with _job_span(job_id, _get_service_id()):
             res = do_job(job, svc_ctxt)

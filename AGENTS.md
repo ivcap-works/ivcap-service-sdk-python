@@ -597,7 +597,7 @@ start_batch_service(
 - `--print-service-description` - Print service metadata
 - `--print-tool-description` - Print tool schema
 - `--test-file <path>` - Test service with a job file (useful for debugging)
-- `--test-without-sidecar` - Silently drop any attempt to deliver events or
+- `--without-sidecar` - Silently drop any attempt to deliver events or
   results to the sidecar (no HTTP calls, no retries, no warnings). Useful
   when running locally/in a container without a reachable
   `IVCAP_BASE_URL`/sidecar - typically combined with `--test-file`.

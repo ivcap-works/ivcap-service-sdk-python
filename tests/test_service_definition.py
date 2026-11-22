@@ -181,6 +181,18 @@ def test_find_resources_file_reads_scratch(tmp_path, monkeypatch):
     assert dumped["scratch"] == {"size": "50Gi"}
 
 
+def test_find_resources_file_reads_dataset(tmp_path, monkeypatch):
+    resource_file = tmp_path / "resources.json"
+    resource_file.write_text(json.dumps({"dataset": "test"}))
+    monkeypatch.setenv("IVCAP_RESOURCES_FILE", str(resource_file))
+
+    resources = find_resources_file()
+
+    assert resources.dataset == "test"
+    dumped = resources.model_dump(by_alias=True, exclude_none=True)
+    assert dumped["dataset"] == "test"
+
+
 def test_batch_service_definition_includes_scratch_resources(
     service_description, tmp_path, monkeypatch
 ):

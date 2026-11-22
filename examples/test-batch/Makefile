@@ -14,11 +14,16 @@ TIMEOUT=3
 # fix service ID
 SERVICE_ID=urn:ivcap:service:3678e5f1-8fb7-5ad6-b65b-8bd8c23c0948
 
+TEST_FILE=tests/req_1.json
+JOB_TEMPLATE=${PROJECT_DIR}/tests/job.template.json
+
+# wrap the bare request in TEST_FILE into a job envelope (by replacing the #REQUEST# line) and pipe it to the service
 run:
-	env VERSION=$(VERSION) \
+	sed -e '/^#REQUEST#$$/{' -e 'r ${PROJECT_DIR}/${TEST_FILE}' -e 'd' -e '}' ${JOB_TEMPLATE} \
+	| env VERSION=$(VERSION) \
 		PYTHONPATH="" \
 		IVCAP_BASE_URL="http://ivcap.local" \
-		poetry run python ${PROJECT_DIR}/batch_service.py --test-file ${PROJECT_DIR}/tests/load_1.json --test-without-sidecar
+		poetry run python ${PROJECT_DIR}/batch_service.py --test-file - --without-sidecar
 
 run-with-proxy:
 	env VERSION=$(VERSION) PYTHONPATH="" \
@@ -82,7 +87,7 @@ docker-debug: #docker-build
 DOCKER_TAG_LOCAL_SRC=test-batch:local-src
 docker-build-local:
 	@echo "Building Docker image with local ivcap_service source..."
-	docker build -f Dockerfile.local -t ${DOCKER_TAG_LOCAL_SRC} \
+	docker buildx build --platform=linux/amd64 --load -f Dockerfile.local -t ${DOCKER_TAG_LOCAL_SRC} \
 		--build-arg VERSION=${VERSION} \
 		../../
 
@@ -93,7 +98,7 @@ docker-run-local: docker-build-local
 		-e IVCAP_SERVICE_ID="${SERVICE_ID}" \
 		-v ${PROJECT_DIR}/tests:/app/tests \
 		--rm \
-		${DOCKER_TAG_LOCAL_SRC} --test-file /app/tests/load_1.json --test-without-sidecar
+		${DOCKER_TAG_LOCAL_SRC} --test-file /app/tests/load_1.json --without-sidecar
 
 # Run the locally-built image with OTEL traces/logs/metrics exported to an
 # OpenObserve (or generic OTLP/HTTP collector) instance listening on the
@@ -119,7 +124,28 @@ docker-run-local-with-otel: docker-build-local
 		-e OTEL_EXPORTER_OTLP_PROTOCOL="http/protobuf" \
 		-v ${PROJECT_DIR}/tests:/app/tests \
 		--rm \
-		${DOCKER_TAG_LOCAL_SRC} --test-file /app/tests/load_1.json --with-telemetry --test-without-sidecar
+		${DOCKER_TAG_LOCAL_SRC} --test-file /app/tests/load_1.json --with-telemetry --without-sidecar
+
+# Build the image from the current local source (see docker-build-local) and
+# publish it to IVCAP under the 'latest' tag. The version recorded in the image
+# is the current git tag/commit (plus '-dirty' if there are uncommitted
+# changes), so the tag stays fixed while the build metadata shows the source.
+PUBLISH_LOCAL_VERSION=$(shell git describe --tags --always --dirty)
+PUBLISH_LOCAL_TAG=test_batch_amd64:latest
+publish-local:
+	$(MAKE) VERSION=${PUBLISH_LOCAL_VERSION} docker-build-local
+	docker tag ${DOCKER_TAG_LOCAL_SRC} ${PUBLISH_LOCAL_TAG}
+	@echo "INFO: Publishing docker image '${PUBLISH_LOCAL_TAG}' (version ${PUBLISH_LOCAL_VERSION}) to IVCAP"
+	ivcap package push --force --local ${PUBLISH_LOCAL_TAG}
+	@echo "INFO: Registering service '${SERVICE_ID}' using the published image"
+	$(eval pushed_image:=$(shell ivcap package list ${PUBLISH_LOCAL_TAG} | tr -s ' \t' '\n' | grep -E '/${PUBLISH_LOCAL_TAG}$$' | head -n 1))
+	@if [ -z "${pushed_image}" ]; then echo "ERROR: No uploaded docker image '${PUBLISH_LOCAL_TAG}' found"; exit 1; fi
+	env VERSION=${PUBLISH_LOCAL_VERSION} DOCKER_IMG="${pushed_image}" \
+		PYTHONPATH=${PROJECT_DIR}/../.. \
+		IVCAP_BASE_URL="http://ivcap.local" \
+		poetry run python ${PROJECT_DIR}/batch_service.py --print-service-description \
+	| sed 's|#SERVICE_ID#|${SERVICE_ID}|' \
+	| ivcap aspect update --policy urn:ivcap:policy:ivcap.open.metadata ${SERVICE_ID} -f - --timeout 600
 
 # For reference: build using published version (standard Dockerfile)
 docker-build-published:

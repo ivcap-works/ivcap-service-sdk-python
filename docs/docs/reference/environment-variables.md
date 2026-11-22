@@ -216,7 +216,15 @@ that default:
   sidecar communication is disabled.
 - **Example**: `http://ivcap.local`
 
-### Command-line flag: `--test-without-sidecar`
+### IVCAP_WITHOUT_SIDECAR
+- **Type**: Boolean
+- **Description**: Silently drops any attempt to deliver events or results to
+  the sidecar (no HTTP calls, no retries, no warnings). Same effect as the
+  `--without-sidecar` command-line flag.
+- **Values**: `1`, `true`, `yes`, `y`, `on` (case-insensitive) enable it; any
+  other value, or unset, leaves delivery enabled.
+
+### Command-line flag: `--without-sidecar`
 
 Silently drops any attempt to deliver events or results to the sidecar (no
 HTTP calls, no retries, no warnings). Useful for local testing (typically

@@ -158,7 +158,7 @@ Docker image without an actual IVCAP platform behind it. In that scenario,
 backoff (up to `MAX_DELIVER_RESULT_ATTEMPTS`/`MAX_REQUEST_JOB_ATTEMPTS`
 times) and log warnings for every failed attempt.
 
-The `--test-without-sidecar` CLI flag (typically combined with `--test-file`)
+The `--without-sidecar` CLI flag (typically combined with `--test-file`)
 disables this: it calls `ivcap_service.ivcap.set_sidecar_delivery_disabled(True)`
 during startup, which makes `push_result()` and `SidecarReporter._send()`
 silently skip the actual HTTP call - no retries, no warnings. A locally
