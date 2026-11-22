@@ -1920,9 +1920,9 @@ force-enable it even before an endpoint is configured:</p>
 </code></pre></div>
 <h3 id="local-testing-without-a-sidecar">Local testing without a sidecar<a class="headerlink" href="#local-testing-without-a-sidecar" title="Permanent link">&para;</a></h3>
 <p>When testing locally (e.g. via <code>--test-file</code>) without a real IVCAP sidecar
-reachable at <code>IVCAP_BASE_URL</code>, add <code>--test-without-sidecar</code> to silently skip
+reachable at <code>IVCAP_BASE_URL</code>, add <code>--without-sidecar</code> to silently skip
 delivering events/results to the sidecar (no retries, no warnings):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python<span class="w"> </span>my_service.py<span class="w"> </span>--test-file<span class="w"> </span>job.json<span class="w"> </span>--test-without-sidecar
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python<span class="w"> </span>my_service.py<span class="w"> </span>--test-file<span class="w"> </span>job.json<span class="w"> </span>--without-sidecar
 </code></pre></div>
 <h2 id="progress-events">Progress Events<a class="headerlink" href="#progress-events" title="Permanent link">&para;</a></h2>
 <p>Use the event system for progress tracking:</p>

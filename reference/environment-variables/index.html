@@ -1727,10 +1727,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#command-line-flag-test-without-sidecar" class="md-nav__link">
+  <a href="#ivcap_without_sidecar" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Command-line flag: --test-without-sidecar
+        IVCAP_WITHOUT_SIDECAR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command-line-flag-without-sidecar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command-line flag: --without-sidecar
       
     </span>
   </a>
@@ -2559,10 +2570,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#command-line-flag-test-without-sidecar" class="md-nav__link">
+  <a href="#ivcap_without_sidecar" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Command-line flag: --test-without-sidecar
+        IVCAP_WITHOUT_SIDECAR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command-line-flag-without-sidecar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command-line flag: --without-sidecar
       
     </span>
   </a>
@@ -3030,7 +3052,16 @@ that default:</p>
   sidecar communication is disabled.</li>
 <li><strong>Example</strong>: <code>http://ivcap.local</code></li>
 </ul>
-<h3 id="command-line-flag-test-without-sidecar">Command-line flag: <code>--test-without-sidecar</code><a class="headerlink" href="#command-line-flag-test-without-sidecar" title="Permanent link">&para;</a></h3>
+<h3 id="ivcap_without_sidecar">IVCAP_WITHOUT_SIDECAR<a class="headerlink" href="#ivcap_without_sidecar" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Type</strong>: Boolean</li>
+<li><strong>Description</strong>: Silently drops any attempt to deliver events or results to
+  the sidecar (no HTTP calls, no retries, no warnings). Same effect as the
+  <code>--without-sidecar</code> command-line flag.</li>
+<li><strong>Values</strong>: <code>1</code>, <code>true</code>, <code>yes</code>, <code>y</code>, <code>on</code> (case-insensitive) enable it; any
+  other value, or unset, leaves delivery enabled.</li>
+</ul>
+<h3 id="command-line-flag-without-sidecar">Command-line flag: <code>--without-sidecar</code><a class="headerlink" href="#command-line-flag-without-sidecar" title="Permanent link">&para;</a></h3>
 <p>Silently drops any attempt to deliver events or results to the sidecar (no
 HTTP calls, no retries, no warnings). Useful for local testing (typically
 combined with <code>--test-file</code>) without a reachable <code>IVCAP_BASE_URL</code>/sidecar.</p>

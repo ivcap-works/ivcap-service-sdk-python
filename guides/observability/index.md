@@ -106,11 +106,11 @@ python my_service.py --without-telemetry
 ### Local testing without a sidecar
 
 When testing locally (e.g. via `--test-file`) without a real IVCAP sidecar
-reachable at `IVCAP_BASE_URL`, add `--test-without-sidecar` to silently skip
+reachable at `IVCAP_BASE_URL`, add `--without-sidecar` to silently skip
 delivering events/results to the sidecar (no retries, no warnings):
 
 ```bash
-python my_service.py --test-file job.json --test-without-sidecar
+python my_service.py --test-file job.json --without-sidecar
 ```
 
 ## Progress Events
