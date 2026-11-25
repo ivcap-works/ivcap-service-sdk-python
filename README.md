@@ -10,7 +10,7 @@
 This SDK simplifies development of long-running, queue-based worker services that integrate with the IVCAP data and compute platform: typed Pydantic request/result models, automatic error handling, artifact upload/download, service composition, progress reporting, and export of logs/metrics/traces to observability platforms.
 
 📖 **Full documentation: [ivcap-works.github.io/ivcap-service-sdk-python](https://ivcap-works.github.io/ivcap-service-sdk-python/)**
-🤖 **Agent/LLM quick-reference: [`AGENTS.md`](./AGENTS.md)**
+🤖 **Agent/LLM quick-reference: [`AGENTS.md`](https://github.com/ivcap-works/ivcap-service-sdk-python/blob/main/AGENTS.md)** (also shipped inside the package as `ivcap_service/AGENTS.md`)
 
 ## Table of Contents
 
@@ -87,14 +87,13 @@ practices — see the full documentation:
 - **[Guides](https://ivcap-works.github.io/ivcap-service-sdk-python/guides/overview/)** — job processing, artifacts, service composition, observability, error handling, deployment, best practices
 - **[API Reference](https://ivcap-works.github.io/ivcap-service-sdk-python/api/overview/)**
 - **[Environment Variables Reference](https://ivcap-works.github.io/ivcap-service-sdk-python/reference/environment-variables/)**
-- **[`AGENTS.md`](./AGENTS.md)** — a single, comprehensive, machine-readable reference for AI coding assistants
+- **[`AGENTS.md`](https://github.com/ivcap-works/ivcap-service-sdk-python/blob/main/AGENTS.md)** — a single, comprehensive, machine-readable reference for AI coding assistants
 
 ## Examples
 
 This repository includes example services:
 
 - **`examples/test-batch/`** - A complete batch service example with CPU load testing, error handling, and progress reporting. Start here to understand the patterns.
-- **`examples/test-api/`** - Example service showing artifact interaction patterns.
 
 Run the examples to see how they work:
 
@@ -176,7 +175,7 @@ make publish
 The SDK includes comprehensive documentation built with MkDocs:
 
 ```bash
-# Serve documentation locally (http://localhost:8000)
+# Serve documentation locally (auto-selects a free port, printed on start)
 make docs-serve
 
 # Build documentation static site

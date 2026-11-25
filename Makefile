@@ -2,7 +2,7 @@
 ROOT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 SRC_DIR:=${ROOT_DIR}/src
 
-.PHONY: help build publish test lint typecheck fmt format check add-license clean docs docs-serve docs-clean
+.PHONY: help build publish test lint typecheck fmt format check add-license check-agents clean docs docs-serve docs-clean
 
 help:
 	@echo "Targets:"
@@ -15,6 +15,7 @@ help:
 	@echo "  make fmt         - Format code with ruff"
 	@echo "  make check       - Lint + tests"
 	@echo "  make add-license - Ensure license headers are present"
+	@echo "  make check-agents - Verify packaged AGENTS.md copies match the root AGENTS.md"
 	@echo "  make docs        - Build documentation"
 	@echo "  make docs-serve  - Serve documentation locally (auto-selects free port)"
 	@echo "  make docs-clean  - Clean built documentation"
@@ -27,7 +28,16 @@ setup:
 build: add-license
 	cd ${ROOT_DIR}
 	rm -rf ${ROOT_DIR}/dist/*
+	cp ${ROOT_DIR}/AGENTS.md ${ROOT_DIR}/ivcap_service/AGENTS.md
 	poetry build
+	$(MAKE) check-agents
+
+# Verify the packaged AGENTS.md copies match the root AGENTS.md
+check-agents:
+	@cmp -s ${ROOT_DIR}/AGENTS.md ${ROOT_DIR}/ivcap_service/AGENTS.md || { echo "ERROR: ivcap_service/AGENTS.md is stale (run make build)"; exit 1; }
+	@unzip -p ${ROOT_DIR}/dist/*.whl ivcap_service/AGENTS.md | cmp -s - ${ROOT_DIR}/AGENTS.md || { echo "ERROR: AGENTS.md in wheel differs from root AGENTS.md"; exit 1; }
+	@tar -xzOf ${ROOT_DIR}/dist/*.tar.gz "$$(tar -tzf ${ROOT_DIR}/dist/*.tar.gz | grep '/ivcap_service/AGENTS.md$$')" | cmp -s - ${ROOT_DIR}/AGENTS.md || { echo "ERROR: AGENTS.md in sdist differs from root AGENTS.md"; exit 1; }
+	@echo "AGENTS.md copies verified (package, wheel, sdist)"
 
 # https://www.digitalocean.com/community/tutorials/how-to-publish-python-packages-to-pypi-using-poetry-on-ubuntu-22-04
 publish: build

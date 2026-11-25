@@ -2,13 +2,15 @@
 
 This document provides comprehensive instructions for agents (AGENTS) on how to use the ivcap-service library to build IVCAP batch services.
 
+**Installed copy:** This file is also shipped inside the wheel and sdist as `ivcap_service/AGENTS.md`. To read it from an installed package, use `importlib.resources.files("ivcap_service") / "AGENTS.md"`, for example `(importlib.resources.files("ivcap_service") / "AGENTS.md").read_text()`.
+
 ## Overview
 
 The ivcap-service Python library simplifies development of batch services for the IVCAP platform. A batch service is a long-running worker that processes jobs in a queue-based manner, with each job being independently executed.
 
 ## Quick Start Example
 
-The `examples/test-batch/batch_service.py` file demonstrates a complete batch service implementation. Refer to this file for a working example of all concepts described below.
+The `examples/test-batch/batch_service.py` file shows how a batch service is wired together with `start_batch_service()`. Its `process_job` worker is imported from `ivcap_service.testkit`, so the file itself is only a short bootstrap. Use the snippets below for writing your own worker.
 
 ## Table of Contents
 
@@ -51,16 +53,12 @@ An IVCAP batch service consists of:
 
 ### Execution Flow
 
-```
-IVCAP Platform
-    ↓
-Service Instance (waiting for work)
-    ↓ (fetches next job)
-Worker Function (processes job)
-    ↓
-Result/Error (reported back to platform)
-    ↓
-Repeat (wait for next job)
+```mermaid
+flowchart TD
+    A[IVCAP Platform] --> B[Service Instance waiting for work]
+    B -->|fetches next job| C[Worker Function processes job]
+    C --> D[Result or Error reported to platform]
+    D -->|repeat| B
 ```
 
 ## Step-by-Step Guide
@@ -596,7 +594,7 @@ start_batch_service(
 **Command-Line Options (automatic):**
 - `--print-service-description` - Print service metadata
 - `--print-tool-description` - Print tool schema
-- `--test-file <path>` - Test service with a job file (useful for debugging)
+- `--test-file <path>` - Test service with a job file (useful for debugging); pass `-` to read the job from stdin
 - `--without-sidecar` - Silently drop any attempt to deliver events or
   results to the sidecar (no HTTP calls, no retries, no warnings). Useful
   when running locally/in a container without a reachable
@@ -655,6 +653,7 @@ Common environment variables used by the SDK:
 
 - `VERSION` - Service version (used if not provided to Service constructor)
 - `IVCAP_BASE_URL` - IVCAP platform URL (for job fetching and result reporting)
+- `IVCAP_WITHOUT_SIDECAR` - set to `1`, `true`, `yes`, `y` or `on` to behave like `--without-sidecar`
 - `OPENOBSERVE_URL` - OpenObserve endpoint for log/metric export
 - `OPENOBSERVE_ORG` - OpenObserve organization
 - `OPENOBSERVE_USERNAME` - OpenObserve username
@@ -763,10 +762,10 @@ name = "my-service"
 version = "1.0.0"
 description = "My batch service"
 
-[project.dependencies]
+[tool.poetry.dependencies]
 python = ">=3.11,<4.0"
 pydantic = ">=2.0"
-ivcap_service = "^0.7.0"
+ivcap_service = "^0.7.8"
 
 [tool.poetry-plugin-ivcap]
 service-file = "my_service.py"
@@ -811,7 +810,7 @@ The `examples/test-batch/batch_service.py` demonstrates:
 1. **Service Definition** - Describes a CPU load testing service
 2. **Request Model** - Parameters for duration, CPU %, and error injection
 3. **Result Model** - Returns execution time and status
-4. **Worker Function** - `consume_compute()` performs the actual work
+4. **Worker Function** - `process_job` is imported from `ivcap_service.testkit`; the actual work is done by `consume_compute()` in `ivcap_service/testkit/consume_compute.py`
 5. **Error Handling** - Gracefully handles exceptions, exit codes, OOM
 6. **Progress Reporting** - Uses `ctxt.report.step()` to track execution
 7. **Logging** - Logs important milestones and debug info

@@ -1,6 +1,6 @@
 [project]
 name = "ivcap_service"
-version = "0.7.8"
+version = "0.7.9"
 description = "SDK library for building services for the IVCAP platform"
 authors = [
     {name = "Max Ott", email = "max.ott@csiro.au"}
@@ -10,7 +10,7 @@ requires-python = ">=3.11,<4.0"
 dynamic = ["dependencies"]
 
 [tool.poetry]
-include = ["ivcap_service/py.typed", "AGENTS.md"]
+include = ["ivcap_service/py.typed", "ivcap_service/AGENTS.md", "AGENTS.md"]
 
 [tool.poe.tasks]    # using poethepoet
 lint = "ruff check ."
