@@ -146,9 +146,17 @@ def extend_requests(context_f: ExecContextF):
         logger.debug(
             f"{ctxt.job_id if ctxt else '???'}: Instrumenting 'requests' request to {request.url}"
         )
+        original_url = request.url
         _modify_request(request, ctxt, logger)
         # Call original method
-        return wrapped_send(self, request, **kwargs)
+        try:
+            response = wrapped_send(self, request, **kwargs)
+        finally:
+            # Rerouting only applies to the wire request; errors and responses
+            # must refer to the URL the service actually asked for.
+            request.url = original_url
+        response.url = original_url
+        return response
 
     # Apply wrapper
     Session.send = cast(Any, _send)
@@ -279,20 +287,29 @@ def extend_httpx(context_f: ExecContextF):
         logger.debug(
             f"{ctxt.job_id if ctxt else '???'}: Instrumenting 'httpx' request to {request.url}"
         )
+        original_url = request.url
         _modify_request(request, ctxt, logger)
-        return wrapped_send(self, request, **kwargs)
+        try:
+            return wrapped_send(self, request, **kwargs)
+        finally:
+            # httpx derives `response.url` and error messages from `request.url`
+            request.url = original_url
 
     httpx.Client.send = cast(Any, _send)
 
     wrapped_asend = httpx.AsyncClient.send
 
-    def _asend(self: Any, request: Any, **kwargs: Any):
+    async def _asend(self: Any, request: Any, **kwargs: Any):
         ctxt = context_f()
         logger.debug(
             f"{ctxt.job_id if ctxt else '???'}: Instrumenting 'httpx' async request to {request.url}"
         )
+        original_url = request.url
         _modify_request(request, ctxt, logger)
-        return wrapped_asend(self, request, **kwargs)
+        try:
+            return await wrapped_asend(self, request, **kwargs)
+        finally:
+            request.url = original_url
 
     httpx.AsyncClient.send = cast(Any, _asend)
 

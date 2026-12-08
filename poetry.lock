@@ -927,14 +927,14 @@ files = [
 
 [[package]]
 name = "ivcap-client"
-version = "0.47.18"
+version = "0.47.28"
 description = "A client library for accessing an IVCAP cluster"
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "ivcap_client-0.47.18-py3-none-any.whl", hash = "sha256:2993dbffaa32f0da2b125a95cb2a27859371255deacbe0ee2ebad36e64ebd663"},
-    {file = "ivcap_client-0.47.18.tar.gz", hash = "sha256:c4c1a3ee9b3035a011914e44562def2dd6c7f815b23dc94fb2a158fd905c2602"},
+    {file = "ivcap_client-0.47.28-py3-none-any.whl", hash = "sha256:8811c3d59f3a9ed61b1eaf19e3c6192fb0cd5e5342db7fc84d1e6ebdaff53bb5"},
+    {file = "ivcap_client-0.47.28.tar.gz", hash = "sha256:e9f90d538f610fccf280bf9c380184c6e692c014a229be4394b68fe5f978aea0"},
 ]
 
 [package.dependencies]
@@ -3095,4 +3095,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4.0"
-content-hash = "552b53a2a28f869b96e88e80305958a20709b10b46784e9faf45d4c47b623718"
+content-hash = "50048d0c2ad1b064623f9de71f13655848021d4f5caeb2dc9c6f0827de6fe19e"

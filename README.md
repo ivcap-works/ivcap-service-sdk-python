@@ -7,7 +7,7 @@
 
 **A Python library for building batch services on the IVCAP platform.**
 
-This SDK simplifies development of long-running, queue-based worker services that integrate with the IVCAP data and compute platform: typed Pydantic request/result models, automatic error handling, artifact upload/download, service composition, progress reporting, and export of logs/metrics/traces to observability platforms.
+This SDK simplifies development of long-running, queue-based worker services that integrate with the IVCAP data and compute platform: typed Pydantic request/result models (whose values callers can pass as references to stored aspects), automatic error handling, artifact upload/download, service composition, progress reporting, and export of logs/metrics/traces to observability platforms.
 
 📖 **Full documentation: [ivcap-works.github.io/ivcap-service-sdk-python](https://ivcap-works.github.io/ivcap-service-sdk-python/)**
 🤖 **Agent/LLM quick-reference: [`AGENTS.md`](https://github.com/ivcap-works/ivcap-service-sdk-python/blob/main/AGENTS.md)** (also shipped inside the package as `ivcap_service/AGENTS.md`)

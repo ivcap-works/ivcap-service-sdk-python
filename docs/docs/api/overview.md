@@ -22,6 +22,7 @@ See: [Events & Reporting](events.md)
 ## Additional Resources
 
 - **Types**: [Common type definitions and data models](types.md)
+- **Aspect References**: [Resolving `urn:ivcap:aspect:…#…` references in requests](aspect-references.md)
 - **Utilities**: [Helper functions for logging and common operations](utilities.md)
 
 ## Documentation Style

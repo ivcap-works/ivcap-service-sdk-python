@@ -5,6 +5,17 @@
 #
 """A library for building services for the IVCAP platform"""
 
+from .aspect_ref import (
+    ASPECT_RESOLVER_CONTEXT_KEY,
+    ASPECT_URN,
+    ASPECT_URN_PREFIX,
+    AspectResolver,
+    AspectUrn,
+    make_aspect_resolver,
+    resolve_aspect_refs,
+    resolve_json_pointer,
+    with_aspect_refs,
+)
 from .context import otel_instrument, set_context
 from .events import (
     BaseEvent,
@@ -15,6 +26,7 @@ from .events import (
     create_event_reporter,
     set_event_reporter_factory,
 )
+from .exceptions import InputError
 from .ivcap import (
     OnResultF,
     SidecarReporter,
@@ -54,6 +66,15 @@ from .utils import get_function_return_type, get_input_type
 from .version import __version__, get_version
 
 __all__ = [
+    "ASPECT_RESOLVER_CONTEXT_KEY",
+    "ASPECT_URN",
+    "AspectUrn",
+    "ASPECT_URN_PREFIX",
+    "AspectResolver",
+    "make_aspect_resolver",
+    "resolve_aspect_refs",
+    "resolve_json_pointer",
+    "with_aspect_refs",
     "BaseEvent",
     "BinaryResult",
     "DEFAULT_LLM_MODEL",
@@ -63,6 +84,7 @@ __all__ = [
     "GenericErrorEvent",
     "GenericEvent",
     "IMAGE_PLACEHOLDER",
+    "InputError",
     "IvcapResult",
     "JobContext",
     "OnResultF",

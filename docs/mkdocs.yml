@@ -62,6 +62,7 @@ plugins:
           - guides/job-processing.md
           - guides/artifacts.md
           - guides/service-composition.md
+          - guides/aspect-references.md
           - guides/observability.md
           - guides/error-handling.md
           - guides/deployment.md
@@ -71,6 +72,7 @@ plugins:
           - api/job-context.md
           - api/events.md
           - api/types.md
+          - api/aspect-references.md
           - api/utilities.md
         Examples:
           - examples/batch-service.md
@@ -119,6 +121,7 @@ nav:
     - Job Processing: guides/job-processing.md
     - Working with Artifacts: guides/artifacts.md
     - Service Composition: guides/service-composition.md
+    - Aspect References: guides/aspect-references.md
     - Observability & Logging: guides/observability.md
     - Error Handling: guides/error-handling.md
     - Deployment: guides/deployment.md
@@ -129,6 +132,7 @@ nav:
     - JobContext: api/job-context.md
     - Events & Reporting: api/events.md
     - Types: api/types.md
+    - Aspect References: api/aspect-references.md
     - Utilities: api/utilities.md
   - Examples:
     - Batch Service: examples/batch-service.md

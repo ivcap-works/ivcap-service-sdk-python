@@ -1,6 +1,6 @@
 [project]
 name = "ivcap_service"
-version = "0.7.9"
+version = "0.7.11"
 description = "SDK library for building services for the IVCAP platform"
 authors = [
     {name = "Max Ott", email = "max.ott@csiro.au"}
@@ -29,7 +29,7 @@ opentelemetry-instrumentation-requests = ">=0.57b0"
 opentelemetry-instrumentation-httpx = ">=0.57b0"
 httpx = "^0.28.1"
 pydantic = "^2.11.4"
-ivcap-client = "^0.47.18"
+ivcap-client = "^0.47.28"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^7.1.3"

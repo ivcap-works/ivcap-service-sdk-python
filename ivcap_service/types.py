@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any, BinaryIO, cast
 from ivcap_client.ivcap import IVCAP
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator
 
+from .aspect_ref import aspect_refs_namespace
 from .events import EventReporter
 
 if TYPE_CHECKING:
@@ -155,7 +156,21 @@ class ExecutionError(BaseModel):
     }
 
 
-def with_schema(schema_uri: str):
+class ParameterExecutionError(ExecutionError):
+    """Execution error tied to a specific request parameter."""
+
+    parameter: str = Field(description="Name of the parameter in the request")
+
+
+def with_schema(schema_uri: str, *, aspect_refs: bool = True):
+    """Class decorator adding a '$schema' field fixed to 'schema_uri'.
+
+    Unless 'aspect_refs' is False, aspect references of the form
+    'urn:ivcap:aspect:<uuid>#<json-pointer>' in the input are replaced by
+    the referenced aspect value before validation. Fields holding actual
+    aspect URNs are declared as 'AspectUrn' (see 'ivcap_service.aspect_ref').
+    """
+
     def decorator(cls):
         class _SchemaField(BaseModel):
             schema_: str = Field(default=schema_uri, alias="$schema")
@@ -168,9 +183,10 @@ def with_schema(schema_uri: str):
                     raise ValueError(f"$schema must be {schema_uri!r}, got {v!r}")
                 return v
 
-        Wrapped = type(
-            cls.__name__, (cls, _SchemaField), {"__module__": cls.__module__}
-        )
+        ns: dict[str, Any] = {"__module__": cls.__module__}
+        if aspect_refs:
+            ns.update(aspect_refs_namespace())
+        Wrapped = type(cls.__name__, (cls, _SchemaField), ns)
         Wrapped.__qualname__ = getattr(cls, "__qualname__", cls.__name__)
         return Wrapped
 

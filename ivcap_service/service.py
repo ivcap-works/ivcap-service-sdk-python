@@ -19,8 +19,10 @@ import httpx
 import requests
 from pydantic import BaseModel, ConfigDict, Field
 
+from .aspect_ref import ASPECT_RESOLVER_CONTEXT_KEY, make_aspect_resolver
 from .context import JobContext, otel_instrument, set_context
 from .events import create_event_reporter, set_event_reporter_factory
+from .exceptions import InputError
 from .ivcap import (
     SidecarReporter,
     get_ivcap_url,
@@ -31,7 +33,7 @@ from .ivcap import (
 from .logger import getLogger
 from .openobserve import init_openobserve_from_env, maybe_create_runtime_metrics
 from .tool_definition import print_tool_definition  # Import the requests library
-from .types import ExecutionError
+from .types import ExecutionError, ParameterExecutionError
 from .utils import get_function_return_type, get_input_type
 from .version import get_version
 
@@ -263,12 +265,20 @@ def do_job(job: Any, svc_ctxt: ServiceContext, job_authorization: str | None = N
         raise Exception(f"cannot handle content-type '{ct}'")
     jc = job["in-content"]
     logger = svc_ctxt.logger
-    mreq = svc_ctxt.input_model(**jc)
-    logger.info(f"{job_id}: calling worker with - {mreq}")
     reporter = create_event_reporter(job_id=job_id, job_authorization=job_authorization)
-    svc_ctxt.job_context = JobContext(
+    job_context = JobContext(
         job_id=job_id, job_authorization=job_authorization, report=reporter
     )
+    svc_ctxt.job_context = job_context
+    # Aspect references ('urn:ivcap:aspect:<uuid>#<pointer>') in the request
+    # are resolved (for models decorated with 'with_schema' - unless
+    # 'aspect_refs=False' - or 'with_aspect_refs') through the job's IVCAP
+    # client, which is only created if a reference is found.
+    resolver = make_aspect_resolver(lambda: job_context.ivcap)
+    mreq = svc_ctxt.input_model.model_validate(
+        jc, context={ASPECT_RESOLVER_CONTEXT_KEY: resolver}
+    )
+    logger.info(f"{job_id}: calling worker with - {mreq}")
     try:
         f = svc_ctxt.worker_fn
         if svc_ctxt.fn_add_job_context is None:
@@ -283,6 +293,14 @@ def do_job(job: Any, svc_ctxt: ServiceContext, job_authorization: str | None = N
                 f"{job_id}: result is of type '{type(resp)}' but expected '{svc_ctxt.output_model}'"
             )
 
+    except InputError as ex:
+        logger.info("%s: input error - %s", job_id, ex)
+        if ex.parameter is None:
+            resp = ExecutionError(error=str(ex), type=type(ex).__name__)
+        else:
+            resp = ParameterExecutionError(
+                error=str(ex), type=type(ex).__name__, parameter=ex.parameter
+            )
     except BaseException as ex:
         logger.warning(f"{job_id}: failed - '{ex}'")
         resp = ExecutionError(

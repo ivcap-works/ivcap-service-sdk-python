@@ -6,6 +6,10 @@ Key terms and concepts used in the IVCAP Service SDK.
 
 A file or data object stored in the IVCAP platform. Services download artifacts as input and upload artifacts as results.
 
+## Aspect Reference
+
+A request value of the form `urn:ivcap:aspect:<uuid>#<json-pointer>`, replaced by the SDK with the value the JSON Pointer selects in that aspect's content before the request is validated. See [Aspect References](../guides/aspect-references.md).
+
 ## Batch Service
 
 A service that processes discrete jobs asynchronously. Each job is independent and runs to completion.

@@ -5,6 +5,8 @@
 #
 import pytest
 
+from ivcap_service import InputError
+
 
 class DummySpan:
     def __init__(self):
@@ -189,7 +191,8 @@ def test_non_primitive_kwargs_are_silently_skipped(monkeypatch: pytest.MonkeyPat
     assert span.attributes["ivcap.event.ok"] == 42
 
 
-def test_event_context_records_error(monkeypatch: pytest.MonkeyPatch):
+@pytest.mark.parametrize("error_type", [InputError, ValueError])
+def test_event_context_records_error(monkeypatch: pytest.MonkeyPatch, error_type):
     from ivcap_service import events
 
     span = DummySpan()
@@ -206,9 +209,22 @@ def test_event_context_records_error(monkeypatch: pytest.MonkeyPatch):
     )
 
     r = events.EventReporter("job-123", None)
-    with pytest.raises(ValueError):
+    emitted = []
+    monkeypatch.setattr(r, "emit", emitted.append)
+    with pytest.raises(error_type, match="boom"):
         with r.step("explode") as _ctxt:
-            raise ValueError("boom")
+            raise error_type("boom")
 
-    # record_exception should have been called
-    assert any("boom" in e for e in span.exceptions)
+    assert [type(event) for event in emitted] == [
+        events.StepStartEvent,
+        events.StepErrorEvent,
+    ]
+    error = emitted[-1]
+    assert error.error == "boom"
+    assert error.context == "explode"
+    if error_type is InputError:
+        assert error.stacktrace is None
+        assert span.exceptions == []
+    else:
+        assert error.stacktrace
+        assert span.exceptions == ["boom"]

@@ -42,6 +42,16 @@ Call other IVCAP services:
 
 **Read this if:** You need to compose multiple services together.
 
+### [Aspect References](aspect-references.md)
+
+Let callers pass request values by reference:
+- `urn:ivcap:aspect:<uuid>#<json-pointer>` syntax
+- Automatic resolution before validation
+- Declaring fields that hold aspect URNs (`AspectUrn`)
+- Testing and limitations
+
+**Read this if:** Your service's inputs may come from stored aspects, or a field takes an aspect URN.
+
 ## Advanced Topics
 
 ### [Observability & Logging](observability.md)

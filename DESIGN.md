@@ -73,7 +73,7 @@ Services define two Pydantic models:
 
 The SDK uses these models for:
 
-* validating job input (`Request(**job["in-content"])`)
+* validating job input (`Request.model_validate(job["in-content"], context=...)`, resolving aspect references)
 * serialising successful results
 * generating a machine-readable **tool definition** (`--print-tool-description`)
 
@@ -88,6 +88,19 @@ class Request(BaseModel):
 ```
 
 This injects the `$schema` field automatically and is required for IVCAP deployments. Do **not** add a manual `jschema` field with `alias="$schema"`.
+
+`@with_schema` also enables **aspect references** (disable with
+`aspect_refs=False`): before an incoming request is validated, every string
+`urn:ivcap:aspect:<uuid>#<json-pointer>` in it is replaced by the value the
+RFC 6901 pointer selects in that aspect's content, fetched via the job's
+IVCAP client. Field types and constraints then apply to the resolved value.
+Fields declared `AspectUrn` hold URNs as values and are never resolved; a
+bare aspect URN (no `#`) elsewhere is kept and logged as a warning. The
+implementation (`ivcap_service/aspect_ref.py`) is a pydantic
+`model_validator(mode="before")` added by the decorator, which walks the raw
+input following the model's field types; `do_job` supplies the resolver via
+the pydantic validation context (key `resolve_aspect`), so validating a model
+anywhere else never triggers network access.
 
 ### 3) Worker function (single entry point)
 

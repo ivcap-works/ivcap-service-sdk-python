@@ -12,6 +12,7 @@ from typing import Any, ClassVar
 
 from pydantic import BaseModel, Field
 
+from .exceptions import InputError
 from .logger import getLogger
 
 
@@ -238,17 +239,19 @@ class EventContext:
             if self._errorEventClass is not None
             else GenericErrorEvent
         )
-        stacktrace = traceback.format_tb(err.__traceback__)
+        is_input_error = isinstance(err, InputError)
+        stacktrace = None if is_input_error else traceback.format_tb(err.__traceback__)
         if not context:
             context = self._event_name
         event = evc(error=str(err), stacktrace=stacktrace, context=context)
         self._reporter.emit(event)
 
         if self._otel_span is not None:
-            try:
-                self._otel_span.record_exception(err)
-            except Exception:
-                pass
+            if not is_input_error:
+                try:
+                    self._otel_span.record_exception(err)
+                except Exception:
+                    pass
             try:
                 from opentelemetry.trace import Status, StatusCode
 

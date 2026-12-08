@@ -3,7 +3,14 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file. See the AUTHORS file for names of contributors.
 #
+import json
+import logging
+
 import pytest
+from pydantic import BaseModel
+
+from ivcap_service import ExecutionError, InputError
+from ivcap_service.service import create_service_context, do_job
 
 
 class DummySpan:
@@ -90,3 +97,46 @@ def test_get_service_id_reads_env(monkeypatch: pytest.MonkeyPatch):
 
     monkeypatch.setenv("IVCAP_SERVICE_ID", "urn:ivcap:service:xyz")
     assert _get_service_id() == "urn:ivcap:service:xyz"
+
+
+@pytest.mark.parametrize(
+    ("error_type", "parameter"),
+    [(InputError, None), (InputError, "dataset"), (ValueError, None)],
+)
+def test_do_job_distinguishes_input_errors(error_type, parameter, caplog):
+    class Request(BaseModel):
+        dataset: str
+
+    def worker(req: Request) -> Request:
+        message = f"Unknown dataset: {req.dataset}"
+        if parameter is not None:
+            raise InputError(message, parameter=parameter)
+        raise error_type(message)
+
+    logger = logging.getLogger(__name__)
+    ctxt = create_service_context(worker, logger)
+    job = {
+        "id": "job-123",
+        "in-content-type": "application/json",
+        "in-content": {"dataset": "example"},
+    }
+    with caplog.at_level(logging.INFO, logger=logger.name):
+        result = do_job(job, ctxt)
+
+    assert isinstance(result, ExecutionError)
+    assert result.error == "Unknown dataset: example"
+    assert result.type == error_type.__name__
+    payload = json.loads(result.model_dump_json(by_alias=True))
+    if parameter is None:
+        assert "parameter" not in payload
+    else:
+        assert payload["parameter"] == parameter
+    failure_log = caplog.records[-1]
+    if error_type is InputError:
+        assert result.traceback is None
+        assert failure_log.levelno == logging.INFO
+        assert "input error" in failure_log.getMessage()
+        assert failure_log.exc_info is None
+    else:
+        assert "ValueError: Unknown dataset: example" in result.traceback
+        assert failure_log.levelno == logging.WARNING

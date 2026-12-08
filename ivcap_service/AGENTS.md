@@ -34,6 +34,7 @@ The `examples/test-batch/batch_service.py` file shows how a batch service is wir
    - [Logging to OpenObserve](#logging-to-openobserve)
    - [OpenTelemetry Support](#opentelemetry-support)
    - [Custom Arguments](#custom-arguments)
+   - [Aspect References in Requests](#aspect-references-in-requests)
 4. [Project Structure](#project-structure)
 5. [Docker Deployment](#docker-deployment)
 6. [Complete Example Breakdown](#complete-example-breakdown)
@@ -146,6 +147,13 @@ class Request(BaseModel):
 **Schema URN Format:** `urn:sd:schema:{service-name}.request.{version}`
 - Use a reverse-domain-like format for uniqueness
 - Include version number
+
+**Aspect references:** callers may pass any request value as a reference
+`urn:ivcap:aspect:<uuid>#<json-pointer>`; the SDK replaces it with the
+referenced value before validation (enabled by default by `@with_schema`).
+Declare fields that must receive an aspect URN *as a value* with the
+`AspectUrn` type. See
+[Aspect References in Requests](#aspect-references-in-requests).
 
 ### 5. Define the Result Model
 
@@ -734,6 +742,84 @@ if __name__ == "__main__":
         custom_args=add_custom_args,
     )
 ```
+
+### Aspect References in Requests
+
+Any value in a job request may be given as a **reference to (part of) an
+aspect** instead of literally. The SDK resolves references before the request
+model is validated, so the worker always receives plain, validated values.
+No worker code is needed.
+
+**Syntax:** `urn:ivcap:aspect:<uuid>#<json-pointer>`
+
+- The fragment is an RFC 6901 JSON Pointer into the aspect's content:
+  `#/depth`, `#/items/0/name`, `#/a~1b` (member `"a/b"`), percent-encoding
+  allowed.
+- `#` with an empty pointer (`urn:ivcap:aspect:<uuid>#`) selects the whole
+  content.
+- The `#` is **required**. A bare `urn:ivcap:aspect:<uuid>` is never
+  replaced; outside an `AspectUrn` field it logs a warning on logger
+  `ivcap.aspect_ref`.
+
+**Behaviour:**
+
+- Enabled by default for models decorated with `@with_schema(...)`; disable
+  with `@with_schema(..., aspect_refs=False)`. Models without `@with_schema`
+  opt in with `@with_aspect_refs`.
+- References are found at any depth (lists, dicts, nested models — nested
+  models need no decorator).
+- Type coercion and constraints apply to the resolved value (a reference
+  resolving to `-1` fails `Field(gt=0)`).
+- Aspects are fetched via the job's `ctxt.ivcap` client (created only if a
+  reference occurs), each at most once per job. Resolved values are not
+  scanned again.
+- `<uuid>` must be a valid UUID (checked before fetching). Retracted aspects
+  still resolve, with a warning. Platform-created aspect content includes
+  `$schema`/`$entity` members (local ones don't) — relevant for whole-aspect
+  (`…#`) references.
+- An unknown aspect or non-matching pointer fails the job with a validation
+  error (`cannot resolve aspect '…'`, `JSON pointer '/x': no member 'x'`).
+- Only incoming requests are resolved (in `do_job`, including
+  `--test-file`). Constructing or validating a model in your own code —
+  `Request(...)`, `Request.model_validate(...)` — never resolves anything.
+
+**Fields that hold aspect URNs** must be declared `AspectUrn`
+(`Annotated[str, ASPECT_URN]`); they are never resolved, even with `#`:
+
+```python
+from ivcap_service import AspectUrn, with_schema
+
+@with_schema("urn:sd:schema:annotator.request.1")
+class Request(BaseModel):
+    target: AspectUrn = Field(description="Aspect to annotate")
+    related: list[AspectUrn] = Field([], description="Further aspects")
+    threshold: float = Field(description="Literal or aspect reference")
+```
+
+`AspectUrn` is recognised directly, in `X | None`, lists/sets/tuples, dict
+values, nested models and on aliased fields. Exception: inside a union of
+several models (`A | B`) declarations can't be attributed and are ignored.
+
+**Testing resolution** without a platform:
+
+```python
+from ivcap_service import ASPECT_RESOLVER_CONTEXT_KEY, make_aspect_resolver
+
+aspects = {"urn:ivcap:aspect:1234": {"depth": 3}}
+resolver = make_aspect_resolver(None, fetch=lambda _client, urn: aspects[urn])
+req = Request.model_validate(
+    {"depth": "urn:ivcap:aspect:1234#/depth", "label": "x"},
+    context={ASPECT_RESOLVER_CONTEXT_KEY: resolver},
+)
+```
+
+With `--test-file` and no `IVCAP_URL`/`IVCAP_BASE_URL`, `ctxt.ivcap` is the
+local file-based client, which reads aspects from
+`$IVCAP_LOCAL_DIR/aspects/<uuid>.json`.
+
+**Caveat:** the published request JSON schema still shows the field's own
+type (e.g. `integer`); clients validating against it before submission
+would reject a reference.
 
 ## Project Structure
 

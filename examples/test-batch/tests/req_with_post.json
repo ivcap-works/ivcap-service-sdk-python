@@ -1,7 +1,7 @@
 {
   "call": {
     "method": "POST",
-    "url": "http://httpbin.org/post",
+    "url": "http://booq.org/post",
     "data": {
       "name": "Alice"
     }

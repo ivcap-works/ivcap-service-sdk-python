@@ -13,6 +13,37 @@ def process_job(req: Request, ctxt: JobContext) -> Result:
     return Result(result=result)
 ```
 
+## Rejecting a Request with `InputError`
+
+Raise `InputError` from a batch worker when the request passed model validation
+but the service cannot fulfill it, for example because the selected mode is
+unsupported or a requested resource is not registered.
+
+```python
+from ivcap_service import InputError
+
+raise InputError("The requested dataset is not registered. Provide a dataset aspect URN.")
+```
+
+The job still fails. The caller receives an `ExecutionError` with type
+`InputError`, the supplied message, and `traceback: null`. The SDK logs the
+rejection at INFO. If it happens inside a progress step, the step reports an
+error with the message but without a stack trace or a span exception event.
+Use a message that's safe for callers to see. Other exceptions, including plain
+`ValueError`, retain their existing handling.
+
+If the caller can fix the problem by changing one parameter, pass its name as
+it appears in the submitted request (use the alias if the field has one):
+
+```python
+raise InputError("No dataset is registered for this accession.", parameter="accession_urn")
+```
+
+The error result still has type `InputError` and includes
+`"parameter": "accession_urn"`, so callers can highlight the field without
+parsing the message. For request-wide errors, omit `parameter`; the result will
+not include that field.
+
 ## Manual Error Reporting
 
 Explicitly report errors within named steps:
