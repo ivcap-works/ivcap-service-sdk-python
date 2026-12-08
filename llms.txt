@@ -21,6 +21,7 @@ logs and metrics to OpenObserve and OpenTelemetry.
 - [Job Processing](https://ivcap-works.github.io/ivcap-service-sdk-python/guides/job-processing/index.md)
 - [Working with Artifacts](https://ivcap-works.github.io/ivcap-service-sdk-python/guides/artifacts/index.md)
 - [Service Composition](https://ivcap-works.github.io/ivcap-service-sdk-python/guides/service-composition/index.md)
+- [Aspect References](https://ivcap-works.github.io/ivcap-service-sdk-python/guides/aspect-references/index.md)
 - [Observability & Logging](https://ivcap-works.github.io/ivcap-service-sdk-python/guides/observability/index.md)
 - [Error Handling](https://ivcap-works.github.io/ivcap-service-sdk-python/guides/error-handling/index.md)
 - [Deployment](https://ivcap-works.github.io/ivcap-service-sdk-python/guides/deployment/index.md)
@@ -32,6 +33,7 @@ logs and metrics to OpenObserve and OpenTelemetry.
 - [JobContext](https://ivcap-works.github.io/ivcap-service-sdk-python/api/job-context/index.md)
 - [Events & Reporting](https://ivcap-works.github.io/ivcap-service-sdk-python/api/events/index.md)
 - [Types](https://ivcap-works.github.io/ivcap-service-sdk-python/api/types/index.md)
+- [Aspect References](https://ivcap-works.github.io/ivcap-service-sdk-python/api/aspect-references/index.md)
 - [Utilities](https://ivcap-works.github.io/ivcap-service-sdk-python/api/utilities/index.md)
 
 ## Examples

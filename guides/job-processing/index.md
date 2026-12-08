@@ -280,6 +280,7 @@ def process_job(req: Request, ctx: JobContext) -> Result:
 
 ## See Also
 
+- [Aspect References](aspect-references.md) — passing request values by reference to stored aspects
 - [JobContext API](../api/job-context.md) — Full context documentation
 - [Artifacts](artifacts.md) — Working with files
 - [Error Handling](error-handling.md) — Exception handling patterns
