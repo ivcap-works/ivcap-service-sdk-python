@@ -1964,6 +1964,38 @@ The error result still has type `InputError` and includes
 parsing the message. For request-wide errors, omit `parameter`; the result will
 not include that field.
 
+## Error Results
+
+Every failure is reported as the same document (`ExecutionError`, schema
+`urn:ivcap:schema.service.error.1`) - by the batch service, by `ivcap-lambda`
+(HTTP) and by `--request-file`:
+
+```json
+{
+  "$schema": "urn:ivcap:schema.service.error.1",
+  "error": "No dataset is registered for this accession.",
+  "type": "InputError",
+  "category": "invalid_request",
+  "parameter": "accession_urn"
+}
+```
+
+| Field | |
+|-------|--|
+| `error` | the message |
+| `type` | name of the exception class |
+| `category` | `invalid_request` - the caller's request is wrong; `execution_failed` - the job failed on the service side |
+| `parameter` | (optional) the request parameter at fault |
+| `traceback` | (optional) only for `execution_failed` |
+
+`category` is what transports use to pick their own code: the HTTP status in
+`ivcap-lambda` (`invalid_request` → 400, `execution_failed` → 500) and the
+exit code of `--request-file` (2 and 1). It is `invalid_request` for
+`InputError` and for requests that fail input-model validation (there
+`parameter` is the offending field); everything else is `execution_failed`.
+`ivcap_service.error_from_exception(ex)` applies these rules. Results written
+before `category` existed parse as `execution_failed`.
+
 ## Manual Error Reporting
 
 Explicitly report errors within named steps:
@@ -2265,6 +2297,30 @@ are silently skipped instead of retrying/warning:
 ```bash
 python my_service.py --test-file job.json --without-sidecar
 ```
+
+### Running a Single Request from the Command Line
+
+`--request-file` runs the service once on a *plain request* - just the JSON
+that your input model describes, without the job envelope that `--test-file`
+needs - and exits. It never contacts a sidecar, which makes it suitable for
+scripts and workflow engines (e.g. one step of a Nextflow pipeline):
+
+```bash
+python my_service.py --request-file request.json --result-file result.json
+echo '{"value": "hi"}' | python my_service.py --request-file -   # result on stdout
+```
+
+- `--result-file PATH` writes the result there (atomically) instead of stdout.
+  It also works with `--test-file`.
+- `--request-file` and `--test-file` are mutually exclusive.
+- The exit code reports the outcome, and on any failure the result holds an
+  error document (see [Error Handling](error-handling.md#error-results)):
+
+| Exit code | Meaning |
+|-----------|---------|
+| `0` | success |
+| `1` | the job failed (`category: execution_failed`) |
+| `2` | the request was unusable: file unreadable or not JSON, validation failed, or the worker raised `InputError` (`category: invalid_request`) |
 
 ### Production Environment
 

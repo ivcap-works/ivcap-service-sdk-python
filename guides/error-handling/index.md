@@ -44,6 +44,38 @@ The error result still has type `InputError` and includes
 parsing the message. For request-wide errors, omit `parameter`; the result will
 not include that field.
 
+## Error Results
+
+Every failure is reported as the same document (`ExecutionError`, schema
+`urn:ivcap:schema.service.error.1`) - by the batch service, by `ivcap-lambda`
+(HTTP) and by `--request-file`:
+
+```json
+{
+  "$schema": "urn:ivcap:schema.service.error.1",
+  "error": "No dataset is registered for this accession.",
+  "type": "InputError",
+  "category": "invalid_request",
+  "parameter": "accession_urn"
+}
+```
+
+| Field | |
+|-------|--|
+| `error` | the message |
+| `type` | name of the exception class |
+| `category` | `invalid_request` - the caller's request is wrong; `execution_failed` - the job failed on the service side |
+| `parameter` | (optional) the request parameter at fault |
+| `traceback` | (optional) only for `execution_failed` |
+
+`category` is what transports use to pick their own code: the HTTP status in
+`ivcap-lambda` (`invalid_request` → 400, `execution_failed` → 500) and the
+exit code of `--request-file` (2 and 1). It is `invalid_request` for
+`InputError` and for requests that fail input-model validation (there
+`parameter` is the offending field); everything else is `execution_failed`.
+`ivcap_service.error_from_exception(ex)` applies these rules. Results written
+before `category` existed parse as `execution_failed`.
+
 ## Manual Error Reporting
 
 Explicitly report errors within named steps:

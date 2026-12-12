@@ -1200,6 +1200,45 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#ivcap_service.types.ErrorCategory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrorCategory
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ErrorCategory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ivcap_service.types.ErrorCategory.INVALID_REQUEST" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INVALID_REQUEST
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ivcap_service.types.ErrorCategory.EXECUTION_FAILED" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EXECUTION_FAILED
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#ivcap_service.types.ExecutionError" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1226,6 +1265,17 @@
     <span class="md-ellipsis">
       
         with_schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ivcap_service.types.error_from_exception" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        error_from_exception
       
     </span>
   </a>
@@ -1787,6 +1837,45 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#ivcap_service.types.ErrorCategory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrorCategory
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ErrorCategory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ivcap_service.types.ErrorCategory.INVALID_REQUEST" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INVALID_REQUEST
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ivcap_service.types.ErrorCategory.EXECUTION_FAILED" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EXECUTION_FAILED
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#ivcap_service.types.ExecutionError" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1813,6 +1902,17 @@
     <span class="md-ellipsis">
       
         with_schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ivcap_service.types.error_from_exception" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        error_from_exception
       
     </span>
   </a>
@@ -1889,17 +1989,7 @@
 
             <details class="quote">
               <summary>Source code in <code>ivcap_service/types.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-50"> 50</a></span>
-<span class="normal"><a href="#__codelineno-0-51"> 51</a></span>
-<span class="normal"><a href="#__codelineno-0-52"> 52</a></span>
-<span class="normal"><a href="#__codelineno-0-53"> 53</a></span>
-<span class="normal"><a href="#__codelineno-0-54"> 54</a></span>
-<span class="normal"><a href="#__codelineno-0-55"> 55</a></span>
-<span class="normal"><a href="#__codelineno-0-56"> 56</a></span>
-<span class="normal"><a href="#__codelineno-0-57"> 57</a></span>
-<span class="normal"><a href="#__codelineno-0-58"> 58</a></span>
-<span class="normal"><a href="#__codelineno-0-59"> 59</a></span>
-<span class="normal"><a href="#__codelineno-0-60"> 60</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-60"> 60</a></span>
 <span class="normal"><a href="#__codelineno-0-61"> 61</a></span>
 <span class="normal"><a href="#__codelineno-0-62"> 62</a></span>
 <span class="normal"><a href="#__codelineno-0-63"> 63</a></span>
@@ -1958,76 +2048,86 @@
 <span class="normal"><a href="#__codelineno-0-116">116</a></span>
 <span class="normal"><a href="#__codelineno-0-117">117</a></span>
 <span class="normal"><a href="#__codelineno-0-118">118</a></span>
-<span class="normal"><a href="#__codelineno-0-119">119</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-50" name="__codelineno-0-50"></a><span class="k">class</span><span class="w"> </span><span class="nc">JobContext</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-<a id="__codelineno-0-51" name="__codelineno-0-51"></a>    <span class="n">job_id</span><span class="p">:</span> <span class="nb">str</span>
-<a id="__codelineno-0-52" name="__codelineno-0-52"></a>    <span class="n">report</span><span class="p">:</span> <span class="n">EventReporter</span>
-<a id="__codelineno-0-53" name="__codelineno-0-53"></a>    <span class="n">job_authorization</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<a id="__codelineno-0-54" name="__codelineno-0-54"></a>
-<a id="__codelineno-0-55" name="__codelineno-0-55"></a>    <span class="n">_ivcap</span><span class="p">:</span> <span class="n">IVCAP</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">PrivateAttr</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
-<a id="__codelineno-0-56" name="__codelineno-0-56"></a>
-<a id="__codelineno-0-57" name="__codelineno-0-57"></a>    <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">arbitrary_types_allowed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-0-58" name="__codelineno-0-58"></a>
-<a id="__codelineno-0-59" name="__codelineno-0-59"></a>    <span class="nd">@property</span>
-<a id="__codelineno-0-60" name="__codelineno-0-60"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">ivcap</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IVCAP</span><span class="p">:</span>
-<a id="__codelineno-0-61" name="__codelineno-0-61"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ivcap</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-0-62" name="__codelineno-0-62"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_ivcap</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">IVCAP</span><span class="p">,</span> <span class="n">IVCAP</span><span class="p">())</span>
-<a id="__codelineno-0-63" name="__codelineno-0-63"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ivcap</span>
+<span class="normal"><a href="#__codelineno-0-119">119</a></span>
+<span class="normal"><a href="#__codelineno-0-120">120</a></span>
+<span class="normal"><a href="#__codelineno-0-121">121</a></span>
+<span class="normal"><a href="#__codelineno-0-122">122</a></span>
+<span class="normal"><a href="#__codelineno-0-123">123</a></span>
+<span class="normal"><a href="#__codelineno-0-124">124</a></span>
+<span class="normal"><a href="#__codelineno-0-125">125</a></span>
+<span class="normal"><a href="#__codelineno-0-126">126</a></span>
+<span class="normal"><a href="#__codelineno-0-127">127</a></span>
+<span class="normal"><a href="#__codelineno-0-128">128</a></span>
+<span class="normal"><a href="#__codelineno-0-129">129</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-60" name="__codelineno-0-60"></a><span class="k">class</span><span class="w"> </span><span class="nc">JobContext</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<a id="__codelineno-0-61" name="__codelineno-0-61"></a>    <span class="n">job_id</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-0-62" name="__codelineno-0-62"></a>    <span class="n">report</span><span class="p">:</span> <span class="n">EventReporter</span>
+<a id="__codelineno-0-63" name="__codelineno-0-63"></a>    <span class="n">job_authorization</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <a id="__codelineno-0-64" name="__codelineno-0-64"></a>
-<a id="__codelineno-0-65" name="__codelineno-0-65"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">llm_client</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;openai.OpenAI&quot;</span><span class="p">:</span>
-<a id="__codelineno-0-66" name="__codelineno-0-66"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Return an OpenAI-compatible client, ready to use.</span>
-<a id="__codelineno-0-67" name="__codelineno-0-67"></a>
-<a id="__codelineno-0-68" name="__codelineno-0-68"></a><span class="sd">        This hides the details of how/whether to route completions through a</span>
-<a id="__codelineno-0-69" name="__codelineno-0-69"></a><span class="sd">        LiteLLM proxy from the service code, and resolves the API key in the</span>
-<a id="__codelineno-0-70" name="__codelineno-0-70"></a><span class="sd">        following order (first match wins):</span>
-<a id="__codelineno-0-71" name="__codelineno-0-71"></a>
-<a id="__codelineno-0-72" name="__codelineno-0-72"></a><span class="sd">        1. An explicit &#39;api_key&#39; kwarg passed in here.</span>
-<a id="__codelineno-0-73" name="__codelineno-0-73"></a><span class="sd">        2. &#39;LITELLM_PROXY&#39; environment variable - if set, &#39;base_url&#39; is</span>
-<a id="__codelineno-0-74" name="__codelineno-0-74"></a><span class="sd">           pointed at that proxy&#39;s &#39;/v1&#39; endpoint and a placeholder</span>
-<a id="__codelineno-0-75" name="__codelineno-0-75"></a><span class="sd">           &#39;api_key&#39; is used (the proxy itself handles</span>
-<a id="__codelineno-0-76" name="__codelineno-0-76"></a><span class="sd">           authentication/authorization), so no real key is needed.</span>
-<a id="__codelineno-0-77" name="__codelineno-0-77"></a><span class="sd">        3. &#39;OPENAI_API_KEY&#39; environment variable - the usual variable read</span>
-<a id="__codelineno-0-78" name="__codelineno-0-78"></a><span class="sd">           by a plain &#39;openai.OpenAI()&#39; client (&#39;OPENAI_BASE_URL&#39; is used</span>
-<a id="__codelineno-0-79" name="__codelineno-0-79"></a><span class="sd">           the same way for the endpoint).</span>
-<a id="__codelineno-0-80" name="__codelineno-0-80"></a><span class="sd">        4. &#39;~/.config/openai/api_key&#39; - a plain text file containing just</span>
-<a id="__codelineno-0-81" name="__codelineno-0-81"></a><span class="sd">           the key, as a local-development fallback for when you don&#39;t want</span>
-<a id="__codelineno-0-82" name="__codelineno-0-82"></a><span class="sd">           to export environment variables.</span>
-<a id="__codelineno-0-83" name="__codelineno-0-83"></a>
-<a id="__codelineno-0-84" name="__codelineno-0-84"></a><span class="sd">        If none of the above yields a key (and &#39;LITELLM_PROXY&#39; isn&#39;t set,</span>
-<a id="__codelineno-0-85" name="__codelineno-0-85"></a><span class="sd">        since no key is needed in that case), a &#39;RuntimeError&#39; is raised</span>
-<a id="__codelineno-0-86" name="__codelineno-0-86"></a><span class="sd">        with guidance on how to configure one.</span>
-<a id="__codelineno-0-87" name="__codelineno-0-87"></a>
-<a id="__codelineno-0-88" name="__codelineno-0-88"></a><span class="sd">        Any &#39;kwargs&#39; passed in are forwarded to &#39;openai.OpenAI(...)&#39; and take</span>
-<a id="__codelineno-0-89" name="__codelineno-0-89"></a><span class="sd">        precedence over everything above (e.g. pass &#39;base_url=...&#39; to</span>
-<a id="__codelineno-0-90" name="__codelineno-0-90"></a><span class="sd">        override the endpoint too).</span>
-<a id="__codelineno-0-91" name="__codelineno-0-91"></a>
-<a id="__codelineno-0-92" name="__codelineno-0-92"></a><span class="sd">        See also &#39;DEFAULT_LLM_MODEL&#39; for the default model name to pass to</span>
-<a id="__codelineno-0-93" name="__codelineno-0-93"></a><span class="sd">        e.g. &#39;client.chat.completions.create(model=..., ...)&#39; when the</span>
-<a id="__codelineno-0-94" name="__codelineno-0-94"></a><span class="sd">        caller/request doesn&#39;t specify one.</span>
-<a id="__codelineno-0-95" name="__codelineno-0-95"></a>
-<a id="__codelineno-0-96" name="__codelineno-0-96"></a><span class="sd">        Requires the optional &#39;openai&#39; package to be installed.</span>
-<a id="__codelineno-0-97" name="__codelineno-0-97"></a><span class="sd">        &quot;&quot;&quot;</span>
-<a id="__codelineno-0-98" name="__codelineno-0-98"></a>        <span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-0-99" name="__codelineno-0-99"></a>            <span class="kn">import</span><span class="w"> </span><span class="nn">openai</span>
-<a id="__codelineno-0-100" name="__codelineno-0-100"></a>        <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-<a id="__codelineno-0-101" name="__codelineno-0-101"></a>            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
-<a id="__codelineno-0-102" name="__codelineno-0-102"></a>                <span class="s2">&quot;The &#39;openai&#39; package is required to use JobContext.llm_client(). &quot;</span>
-<a id="__codelineno-0-103" name="__codelineno-0-103"></a>                <span class="s2">&quot;Install it with e.g. &#39;pip install openai&#39;.&quot;</span>
-<a id="__codelineno-0-104" name="__codelineno-0-104"></a>            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+<a id="__codelineno-0-65" name="__codelineno-0-65"></a>    <span class="n">_ivcap</span><span class="p">:</span> <span class="n">IVCAP</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">PrivateAttr</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+<a id="__codelineno-0-66" name="__codelineno-0-66"></a>
+<a id="__codelineno-0-67" name="__codelineno-0-67"></a>    <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">arbitrary_types_allowed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-0-68" name="__codelineno-0-68"></a>
+<a id="__codelineno-0-69" name="__codelineno-0-69"></a>    <span class="nd">@property</span>
+<a id="__codelineno-0-70" name="__codelineno-0-70"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">ivcap</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IVCAP</span><span class="p">:</span>
+<a id="__codelineno-0-71" name="__codelineno-0-71"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ivcap</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-0-72" name="__codelineno-0-72"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_ivcap</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">IVCAP</span><span class="p">,</span> <span class="n">IVCAP</span><span class="p">())</span>
+<a id="__codelineno-0-73" name="__codelineno-0-73"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ivcap</span>
+<a id="__codelineno-0-74" name="__codelineno-0-74"></a>
+<a id="__codelineno-0-75" name="__codelineno-0-75"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">llm_client</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;openai.OpenAI&quot;</span><span class="p">:</span>
+<a id="__codelineno-0-76" name="__codelineno-0-76"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Return an OpenAI-compatible client, ready to use.</span>
+<a id="__codelineno-0-77" name="__codelineno-0-77"></a>
+<a id="__codelineno-0-78" name="__codelineno-0-78"></a><span class="sd">        This hides the details of how/whether to route completions through a</span>
+<a id="__codelineno-0-79" name="__codelineno-0-79"></a><span class="sd">        LiteLLM proxy from the service code, and resolves the API key in the</span>
+<a id="__codelineno-0-80" name="__codelineno-0-80"></a><span class="sd">        following order (first match wins):</span>
+<a id="__codelineno-0-81" name="__codelineno-0-81"></a>
+<a id="__codelineno-0-82" name="__codelineno-0-82"></a><span class="sd">        1. An explicit &#39;api_key&#39; kwarg passed in here.</span>
+<a id="__codelineno-0-83" name="__codelineno-0-83"></a><span class="sd">        2. &#39;LITELLM_PROXY&#39; environment variable - if set, &#39;base_url&#39; is</span>
+<a id="__codelineno-0-84" name="__codelineno-0-84"></a><span class="sd">           pointed at that proxy&#39;s &#39;/v1&#39; endpoint and a placeholder</span>
+<a id="__codelineno-0-85" name="__codelineno-0-85"></a><span class="sd">           &#39;api_key&#39; is used (the proxy itself handles</span>
+<a id="__codelineno-0-86" name="__codelineno-0-86"></a><span class="sd">           authentication/authorization), so no real key is needed.</span>
+<a id="__codelineno-0-87" name="__codelineno-0-87"></a><span class="sd">        3. &#39;OPENAI_API_KEY&#39; environment variable - the usual variable read</span>
+<a id="__codelineno-0-88" name="__codelineno-0-88"></a><span class="sd">           by a plain &#39;openai.OpenAI()&#39; client (&#39;OPENAI_BASE_URL&#39; is used</span>
+<a id="__codelineno-0-89" name="__codelineno-0-89"></a><span class="sd">           the same way for the endpoint).</span>
+<a id="__codelineno-0-90" name="__codelineno-0-90"></a><span class="sd">        4. &#39;~/.config/openai/api_key&#39; - a plain text file containing just</span>
+<a id="__codelineno-0-91" name="__codelineno-0-91"></a><span class="sd">           the key, as a local-development fallback for when you don&#39;t want</span>
+<a id="__codelineno-0-92" name="__codelineno-0-92"></a><span class="sd">           to export environment variables.</span>
+<a id="__codelineno-0-93" name="__codelineno-0-93"></a>
+<a id="__codelineno-0-94" name="__codelineno-0-94"></a><span class="sd">        If none of the above yields a key (and &#39;LITELLM_PROXY&#39; isn&#39;t set,</span>
+<a id="__codelineno-0-95" name="__codelineno-0-95"></a><span class="sd">        since no key is needed in that case), a &#39;RuntimeError&#39; is raised</span>
+<a id="__codelineno-0-96" name="__codelineno-0-96"></a><span class="sd">        with guidance on how to configure one.</span>
+<a id="__codelineno-0-97" name="__codelineno-0-97"></a>
+<a id="__codelineno-0-98" name="__codelineno-0-98"></a><span class="sd">        Any &#39;kwargs&#39; passed in are forwarded to &#39;openai.OpenAI(...)&#39; and take</span>
+<a id="__codelineno-0-99" name="__codelineno-0-99"></a><span class="sd">        precedence over everything above (e.g. pass &#39;base_url=...&#39; to</span>
+<a id="__codelineno-0-100" name="__codelineno-0-100"></a><span class="sd">        override the endpoint too).</span>
+<a id="__codelineno-0-101" name="__codelineno-0-101"></a>
+<a id="__codelineno-0-102" name="__codelineno-0-102"></a><span class="sd">        See also &#39;DEFAULT_LLM_MODEL&#39; for the default model name to pass to</span>
+<a id="__codelineno-0-103" name="__codelineno-0-103"></a><span class="sd">        e.g. &#39;client.chat.completions.create(model=..., ...)&#39; when the</span>
+<a id="__codelineno-0-104" name="__codelineno-0-104"></a><span class="sd">        caller/request doesn&#39;t specify one.</span>
 <a id="__codelineno-0-105" name="__codelineno-0-105"></a>
-<a id="__codelineno-0-106" name="__codelineno-0-106"></a>        <span class="n">base_url</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;LITELLM_PROXY&quot;</span><span class="p">)</span>
-<a id="__codelineno-0-107" name="__codelineno-0-107"></a>        <span class="k">if</span> <span class="n">base_url</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-0-108" name="__codelineno-0-108"></a>            <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">&quot;base_url&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_url</span><span class="si">}</span><span class="s2">/v1&quot;</span><span class="p">)</span>
-<a id="__codelineno-0-109" name="__codelineno-0-109"></a>            <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">&quot;api_key&quot;</span><span class="p">,</span> <span class="s2">&quot;not-needed&quot;</span><span class="p">)</span>
-<a id="__codelineno-0-110" name="__codelineno-0-110"></a>        <span class="k">elif</span> <span class="s2">&quot;api_key&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;OPENAI_API_KEY&quot;</span><span class="p">):</span>
-<a id="__codelineno-0-111" name="__codelineno-0-111"></a>            <span class="n">api_key</span> <span class="o">=</span> <span class="n">_read_openai_api_key_file</span><span class="p">()</span>
-<a id="__codelineno-0-112" name="__codelineno-0-112"></a>            <span class="k">if</span> <span class="n">api_key</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-0-113" name="__codelineno-0-113"></a>                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-<a id="__codelineno-0-114" name="__codelineno-0-114"></a>                    <span class="s2">&quot;No OpenAI API key found. Set the &#39;OPENAI_API_KEY&#39; environment &quot;</span>
-<a id="__codelineno-0-115" name="__codelineno-0-115"></a>                    <span class="sa">f</span><span class="s2">&quot;variable, write the key to &#39;</span><span class="si">{</span><span class="n">_OPENAI_API_KEY_FILE</span><span class="si">}</span><span class="s2">&#39;, or pass &quot;</span>
-<a id="__codelineno-0-116" name="__codelineno-0-116"></a>                    <span class="s2">&quot;&#39;api_key=...&#39; to &#39;llm_client()&#39; directly.&quot;</span>
-<a id="__codelineno-0-117" name="__codelineno-0-117"></a>                <span class="p">)</span>
-<a id="__codelineno-0-118" name="__codelineno-0-118"></a>            <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;api_key&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">api_key</span>
-<a id="__codelineno-0-119" name="__codelineno-0-119"></a>        <span class="k">return</span> <span class="n">openai</span><span class="o">.</span><span class="n">OpenAI</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<a id="__codelineno-0-106" name="__codelineno-0-106"></a><span class="sd">        Requires the optional &#39;openai&#39; package to be installed.</span>
+<a id="__codelineno-0-107" name="__codelineno-0-107"></a><span class="sd">        &quot;&quot;&quot;</span>
+<a id="__codelineno-0-108" name="__codelineno-0-108"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-109" name="__codelineno-0-109"></a>            <span class="kn">import</span><span class="w"> </span><span class="nn">openai</span>
+<a id="__codelineno-0-110" name="__codelineno-0-110"></a>        <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-0-111" name="__codelineno-0-111"></a>            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
+<a id="__codelineno-0-112" name="__codelineno-0-112"></a>                <span class="s2">&quot;The &#39;openai&#39; package is required to use JobContext.llm_client(). &quot;</span>
+<a id="__codelineno-0-113" name="__codelineno-0-113"></a>                <span class="s2">&quot;Install it with e.g. &#39;pip install openai&#39;.&quot;</span>
+<a id="__codelineno-0-114" name="__codelineno-0-114"></a>            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+<a id="__codelineno-0-115" name="__codelineno-0-115"></a>
+<a id="__codelineno-0-116" name="__codelineno-0-116"></a>        <span class="n">base_url</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;LITELLM_PROXY&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-117" name="__codelineno-0-117"></a>        <span class="k">if</span> <span class="n">base_url</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-0-118" name="__codelineno-0-118"></a>            <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">&quot;base_url&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_url</span><span class="si">}</span><span class="s2">/v1&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-119" name="__codelineno-0-119"></a>            <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">&quot;api_key&quot;</span><span class="p">,</span> <span class="s2">&quot;not-needed&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-120" name="__codelineno-0-120"></a>        <span class="k">elif</span> <span class="s2">&quot;api_key&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;OPENAI_API_KEY&quot;</span><span class="p">):</span>
+<a id="__codelineno-0-121" name="__codelineno-0-121"></a>            <span class="n">api_key</span> <span class="o">=</span> <span class="n">_read_openai_api_key_file</span><span class="p">()</span>
+<a id="__codelineno-0-122" name="__codelineno-0-122"></a>            <span class="k">if</span> <span class="n">api_key</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-0-123" name="__codelineno-0-123"></a>                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+<a id="__codelineno-0-124" name="__codelineno-0-124"></a>                    <span class="s2">&quot;No OpenAI API key found. Set the &#39;OPENAI_API_KEY&#39; environment &quot;</span>
+<a id="__codelineno-0-125" name="__codelineno-0-125"></a>                    <span class="sa">f</span><span class="s2">&quot;variable, write the key to &#39;</span><span class="si">{</span><span class="n">_OPENAI_API_KEY_FILE</span><span class="si">}</span><span class="s2">&#39;, or pass &quot;</span>
+<a id="__codelineno-0-126" name="__codelineno-0-126"></a>                    <span class="s2">&quot;&#39;api_key=...&#39; to &#39;llm_client()&#39; directly.&quot;</span>
+<a id="__codelineno-0-127" name="__codelineno-0-127"></a>                <span class="p">)</span>
+<a id="__codelineno-0-128" name="__codelineno-0-128"></a>            <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;api_key&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">api_key</span>
+<a id="__codelineno-0-129" name="__codelineno-0-129"></a>        <span class="k">return</span> <span class="n">openai</span><span class="o">.</span><span class="n">OpenAI</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
 
@@ -2086,17 +2186,7 @@ caller/request doesn't specify one.</p>
 
           <details class="quote">
             <summary>Source code in <code>ivcap_service/types.py</code></summary>
-            <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-65"> 65</a></span>
-<span class="normal"><a href="#__codelineno-0-66"> 66</a></span>
-<span class="normal"><a href="#__codelineno-0-67"> 67</a></span>
-<span class="normal"><a href="#__codelineno-0-68"> 68</a></span>
-<span class="normal"><a href="#__codelineno-0-69"> 69</a></span>
-<span class="normal"><a href="#__codelineno-0-70"> 70</a></span>
-<span class="normal"><a href="#__codelineno-0-71"> 71</a></span>
-<span class="normal"><a href="#__codelineno-0-72"> 72</a></span>
-<span class="normal"><a href="#__codelineno-0-73"> 73</a></span>
-<span class="normal"><a href="#__codelineno-0-74"> 74</a></span>
-<span class="normal"><a href="#__codelineno-0-75"> 75</a></span>
+            <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-75"> 75</a></span>
 <span class="normal"><a href="#__codelineno-0-76"> 76</a></span>
 <span class="normal"><a href="#__codelineno-0-77"> 77</a></span>
 <span class="normal"><a href="#__codelineno-0-78"> 78</a></span>
@@ -2140,61 +2230,71 @@ caller/request doesn't specify one.</p>
 <span class="normal"><a href="#__codelineno-0-116">116</a></span>
 <span class="normal"><a href="#__codelineno-0-117">117</a></span>
 <span class="normal"><a href="#__codelineno-0-118">118</a></span>
-<span class="normal"><a href="#__codelineno-0-119">119</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-65" name="__codelineno-0-65"></a><span class="k">def</span><span class="w"> </span><span class="nf">llm_client</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;openai.OpenAI&quot;</span><span class="p">:</span>
-<a id="__codelineno-0-66" name="__codelineno-0-66"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Return an OpenAI-compatible client, ready to use.</span>
-<a id="__codelineno-0-67" name="__codelineno-0-67"></a>
-<a id="__codelineno-0-68" name="__codelineno-0-68"></a><span class="sd">    This hides the details of how/whether to route completions through a</span>
-<a id="__codelineno-0-69" name="__codelineno-0-69"></a><span class="sd">    LiteLLM proxy from the service code, and resolves the API key in the</span>
-<a id="__codelineno-0-70" name="__codelineno-0-70"></a><span class="sd">    following order (first match wins):</span>
-<a id="__codelineno-0-71" name="__codelineno-0-71"></a>
-<a id="__codelineno-0-72" name="__codelineno-0-72"></a><span class="sd">    1. An explicit &#39;api_key&#39; kwarg passed in here.</span>
-<a id="__codelineno-0-73" name="__codelineno-0-73"></a><span class="sd">    2. &#39;LITELLM_PROXY&#39; environment variable - if set, &#39;base_url&#39; is</span>
-<a id="__codelineno-0-74" name="__codelineno-0-74"></a><span class="sd">       pointed at that proxy&#39;s &#39;/v1&#39; endpoint and a placeholder</span>
-<a id="__codelineno-0-75" name="__codelineno-0-75"></a><span class="sd">       &#39;api_key&#39; is used (the proxy itself handles</span>
-<a id="__codelineno-0-76" name="__codelineno-0-76"></a><span class="sd">       authentication/authorization), so no real key is needed.</span>
-<a id="__codelineno-0-77" name="__codelineno-0-77"></a><span class="sd">    3. &#39;OPENAI_API_KEY&#39; environment variable - the usual variable read</span>
-<a id="__codelineno-0-78" name="__codelineno-0-78"></a><span class="sd">       by a plain &#39;openai.OpenAI()&#39; client (&#39;OPENAI_BASE_URL&#39; is used</span>
-<a id="__codelineno-0-79" name="__codelineno-0-79"></a><span class="sd">       the same way for the endpoint).</span>
-<a id="__codelineno-0-80" name="__codelineno-0-80"></a><span class="sd">    4. &#39;~/.config/openai/api_key&#39; - a plain text file containing just</span>
-<a id="__codelineno-0-81" name="__codelineno-0-81"></a><span class="sd">       the key, as a local-development fallback for when you don&#39;t want</span>
-<a id="__codelineno-0-82" name="__codelineno-0-82"></a><span class="sd">       to export environment variables.</span>
-<a id="__codelineno-0-83" name="__codelineno-0-83"></a>
-<a id="__codelineno-0-84" name="__codelineno-0-84"></a><span class="sd">    If none of the above yields a key (and &#39;LITELLM_PROXY&#39; isn&#39;t set,</span>
-<a id="__codelineno-0-85" name="__codelineno-0-85"></a><span class="sd">    since no key is needed in that case), a &#39;RuntimeError&#39; is raised</span>
-<a id="__codelineno-0-86" name="__codelineno-0-86"></a><span class="sd">    with guidance on how to configure one.</span>
-<a id="__codelineno-0-87" name="__codelineno-0-87"></a>
-<a id="__codelineno-0-88" name="__codelineno-0-88"></a><span class="sd">    Any &#39;kwargs&#39; passed in are forwarded to &#39;openai.OpenAI(...)&#39; and take</span>
-<a id="__codelineno-0-89" name="__codelineno-0-89"></a><span class="sd">    precedence over everything above (e.g. pass &#39;base_url=...&#39; to</span>
-<a id="__codelineno-0-90" name="__codelineno-0-90"></a><span class="sd">    override the endpoint too).</span>
-<a id="__codelineno-0-91" name="__codelineno-0-91"></a>
-<a id="__codelineno-0-92" name="__codelineno-0-92"></a><span class="sd">    See also &#39;DEFAULT_LLM_MODEL&#39; for the default model name to pass to</span>
-<a id="__codelineno-0-93" name="__codelineno-0-93"></a><span class="sd">    e.g. &#39;client.chat.completions.create(model=..., ...)&#39; when the</span>
-<a id="__codelineno-0-94" name="__codelineno-0-94"></a><span class="sd">    caller/request doesn&#39;t specify one.</span>
-<a id="__codelineno-0-95" name="__codelineno-0-95"></a>
-<a id="__codelineno-0-96" name="__codelineno-0-96"></a><span class="sd">    Requires the optional &#39;openai&#39; package to be installed.</span>
-<a id="__codelineno-0-97" name="__codelineno-0-97"></a><span class="sd">    &quot;&quot;&quot;</span>
-<a id="__codelineno-0-98" name="__codelineno-0-98"></a>    <span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-0-99" name="__codelineno-0-99"></a>        <span class="kn">import</span><span class="w"> </span><span class="nn">openai</span>
-<a id="__codelineno-0-100" name="__codelineno-0-100"></a>    <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-<a id="__codelineno-0-101" name="__codelineno-0-101"></a>        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
-<a id="__codelineno-0-102" name="__codelineno-0-102"></a>            <span class="s2">&quot;The &#39;openai&#39; package is required to use JobContext.llm_client(). &quot;</span>
-<a id="__codelineno-0-103" name="__codelineno-0-103"></a>            <span class="s2">&quot;Install it with e.g. &#39;pip install openai&#39;.&quot;</span>
-<a id="__codelineno-0-104" name="__codelineno-0-104"></a>        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+<span class="normal"><a href="#__codelineno-0-119">119</a></span>
+<span class="normal"><a href="#__codelineno-0-120">120</a></span>
+<span class="normal"><a href="#__codelineno-0-121">121</a></span>
+<span class="normal"><a href="#__codelineno-0-122">122</a></span>
+<span class="normal"><a href="#__codelineno-0-123">123</a></span>
+<span class="normal"><a href="#__codelineno-0-124">124</a></span>
+<span class="normal"><a href="#__codelineno-0-125">125</a></span>
+<span class="normal"><a href="#__codelineno-0-126">126</a></span>
+<span class="normal"><a href="#__codelineno-0-127">127</a></span>
+<span class="normal"><a href="#__codelineno-0-128">128</a></span>
+<span class="normal"><a href="#__codelineno-0-129">129</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-75" name="__codelineno-0-75"></a><span class="k">def</span><span class="w"> </span><span class="nf">llm_client</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;openai.OpenAI&quot;</span><span class="p">:</span>
+<a id="__codelineno-0-76" name="__codelineno-0-76"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Return an OpenAI-compatible client, ready to use.</span>
+<a id="__codelineno-0-77" name="__codelineno-0-77"></a>
+<a id="__codelineno-0-78" name="__codelineno-0-78"></a><span class="sd">    This hides the details of how/whether to route completions through a</span>
+<a id="__codelineno-0-79" name="__codelineno-0-79"></a><span class="sd">    LiteLLM proxy from the service code, and resolves the API key in the</span>
+<a id="__codelineno-0-80" name="__codelineno-0-80"></a><span class="sd">    following order (first match wins):</span>
+<a id="__codelineno-0-81" name="__codelineno-0-81"></a>
+<a id="__codelineno-0-82" name="__codelineno-0-82"></a><span class="sd">    1. An explicit &#39;api_key&#39; kwarg passed in here.</span>
+<a id="__codelineno-0-83" name="__codelineno-0-83"></a><span class="sd">    2. &#39;LITELLM_PROXY&#39; environment variable - if set, &#39;base_url&#39; is</span>
+<a id="__codelineno-0-84" name="__codelineno-0-84"></a><span class="sd">       pointed at that proxy&#39;s &#39;/v1&#39; endpoint and a placeholder</span>
+<a id="__codelineno-0-85" name="__codelineno-0-85"></a><span class="sd">       &#39;api_key&#39; is used (the proxy itself handles</span>
+<a id="__codelineno-0-86" name="__codelineno-0-86"></a><span class="sd">       authentication/authorization), so no real key is needed.</span>
+<a id="__codelineno-0-87" name="__codelineno-0-87"></a><span class="sd">    3. &#39;OPENAI_API_KEY&#39; environment variable - the usual variable read</span>
+<a id="__codelineno-0-88" name="__codelineno-0-88"></a><span class="sd">       by a plain &#39;openai.OpenAI()&#39; client (&#39;OPENAI_BASE_URL&#39; is used</span>
+<a id="__codelineno-0-89" name="__codelineno-0-89"></a><span class="sd">       the same way for the endpoint).</span>
+<a id="__codelineno-0-90" name="__codelineno-0-90"></a><span class="sd">    4. &#39;~/.config/openai/api_key&#39; - a plain text file containing just</span>
+<a id="__codelineno-0-91" name="__codelineno-0-91"></a><span class="sd">       the key, as a local-development fallback for when you don&#39;t want</span>
+<a id="__codelineno-0-92" name="__codelineno-0-92"></a><span class="sd">       to export environment variables.</span>
+<a id="__codelineno-0-93" name="__codelineno-0-93"></a>
+<a id="__codelineno-0-94" name="__codelineno-0-94"></a><span class="sd">    If none of the above yields a key (and &#39;LITELLM_PROXY&#39; isn&#39;t set,</span>
+<a id="__codelineno-0-95" name="__codelineno-0-95"></a><span class="sd">    since no key is needed in that case), a &#39;RuntimeError&#39; is raised</span>
+<a id="__codelineno-0-96" name="__codelineno-0-96"></a><span class="sd">    with guidance on how to configure one.</span>
+<a id="__codelineno-0-97" name="__codelineno-0-97"></a>
+<a id="__codelineno-0-98" name="__codelineno-0-98"></a><span class="sd">    Any &#39;kwargs&#39; passed in are forwarded to &#39;openai.OpenAI(...)&#39; and take</span>
+<a id="__codelineno-0-99" name="__codelineno-0-99"></a><span class="sd">    precedence over everything above (e.g. pass &#39;base_url=...&#39; to</span>
+<a id="__codelineno-0-100" name="__codelineno-0-100"></a><span class="sd">    override the endpoint too).</span>
+<a id="__codelineno-0-101" name="__codelineno-0-101"></a>
+<a id="__codelineno-0-102" name="__codelineno-0-102"></a><span class="sd">    See also &#39;DEFAULT_LLM_MODEL&#39; for the default model name to pass to</span>
+<a id="__codelineno-0-103" name="__codelineno-0-103"></a><span class="sd">    e.g. &#39;client.chat.completions.create(model=..., ...)&#39; when the</span>
+<a id="__codelineno-0-104" name="__codelineno-0-104"></a><span class="sd">    caller/request doesn&#39;t specify one.</span>
 <a id="__codelineno-0-105" name="__codelineno-0-105"></a>
-<a id="__codelineno-0-106" name="__codelineno-0-106"></a>    <span class="n">base_url</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;LITELLM_PROXY&quot;</span><span class="p">)</span>
-<a id="__codelineno-0-107" name="__codelineno-0-107"></a>    <span class="k">if</span> <span class="n">base_url</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-0-108" name="__codelineno-0-108"></a>        <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">&quot;base_url&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_url</span><span class="si">}</span><span class="s2">/v1&quot;</span><span class="p">)</span>
-<a id="__codelineno-0-109" name="__codelineno-0-109"></a>        <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">&quot;api_key&quot;</span><span class="p">,</span> <span class="s2">&quot;not-needed&quot;</span><span class="p">)</span>
-<a id="__codelineno-0-110" name="__codelineno-0-110"></a>    <span class="k">elif</span> <span class="s2">&quot;api_key&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;OPENAI_API_KEY&quot;</span><span class="p">):</span>
-<a id="__codelineno-0-111" name="__codelineno-0-111"></a>        <span class="n">api_key</span> <span class="o">=</span> <span class="n">_read_openai_api_key_file</span><span class="p">()</span>
-<a id="__codelineno-0-112" name="__codelineno-0-112"></a>        <span class="k">if</span> <span class="n">api_key</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-0-113" name="__codelineno-0-113"></a>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-<a id="__codelineno-0-114" name="__codelineno-0-114"></a>                <span class="s2">&quot;No OpenAI API key found. Set the &#39;OPENAI_API_KEY&#39; environment &quot;</span>
-<a id="__codelineno-0-115" name="__codelineno-0-115"></a>                <span class="sa">f</span><span class="s2">&quot;variable, write the key to &#39;</span><span class="si">{</span><span class="n">_OPENAI_API_KEY_FILE</span><span class="si">}</span><span class="s2">&#39;, or pass &quot;</span>
-<a id="__codelineno-0-116" name="__codelineno-0-116"></a>                <span class="s2">&quot;&#39;api_key=...&#39; to &#39;llm_client()&#39; directly.&quot;</span>
-<a id="__codelineno-0-117" name="__codelineno-0-117"></a>            <span class="p">)</span>
-<a id="__codelineno-0-118" name="__codelineno-0-118"></a>        <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;api_key&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">api_key</span>
-<a id="__codelineno-0-119" name="__codelineno-0-119"></a>    <span class="k">return</span> <span class="n">openai</span><span class="o">.</span><span class="n">OpenAI</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<a id="__codelineno-0-106" name="__codelineno-0-106"></a><span class="sd">    Requires the optional &#39;openai&#39; package to be installed.</span>
+<a id="__codelineno-0-107" name="__codelineno-0-107"></a><span class="sd">    &quot;&quot;&quot;</span>
+<a id="__codelineno-0-108" name="__codelineno-0-108"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-109" name="__codelineno-0-109"></a>        <span class="kn">import</span><span class="w"> </span><span class="nn">openai</span>
+<a id="__codelineno-0-110" name="__codelineno-0-110"></a>    <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-0-111" name="__codelineno-0-111"></a>        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
+<a id="__codelineno-0-112" name="__codelineno-0-112"></a>            <span class="s2">&quot;The &#39;openai&#39; package is required to use JobContext.llm_client(). &quot;</span>
+<a id="__codelineno-0-113" name="__codelineno-0-113"></a>            <span class="s2">&quot;Install it with e.g. &#39;pip install openai&#39;.&quot;</span>
+<a id="__codelineno-0-114" name="__codelineno-0-114"></a>        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+<a id="__codelineno-0-115" name="__codelineno-0-115"></a>
+<a id="__codelineno-0-116" name="__codelineno-0-116"></a>    <span class="n">base_url</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;LITELLM_PROXY&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-117" name="__codelineno-0-117"></a>    <span class="k">if</span> <span class="n">base_url</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-0-118" name="__codelineno-0-118"></a>        <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">&quot;base_url&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_url</span><span class="si">}</span><span class="s2">/v1&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-119" name="__codelineno-0-119"></a>        <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">&quot;api_key&quot;</span><span class="p">,</span> <span class="s2">&quot;not-needed&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-120" name="__codelineno-0-120"></a>    <span class="k">elif</span> <span class="s2">&quot;api_key&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;OPENAI_API_KEY&quot;</span><span class="p">):</span>
+<a id="__codelineno-0-121" name="__codelineno-0-121"></a>        <span class="n">api_key</span> <span class="o">=</span> <span class="n">_read_openai_api_key_file</span><span class="p">()</span>
+<a id="__codelineno-0-122" name="__codelineno-0-122"></a>        <span class="k">if</span> <span class="n">api_key</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-0-123" name="__codelineno-0-123"></a>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+<a id="__codelineno-0-124" name="__codelineno-0-124"></a>                <span class="s2">&quot;No OpenAI API key found. Set the &#39;OPENAI_API_KEY&#39; environment &quot;</span>
+<a id="__codelineno-0-125" name="__codelineno-0-125"></a>                <span class="sa">f</span><span class="s2">&quot;variable, write the key to &#39;</span><span class="si">{</span><span class="n">_OPENAI_API_KEY_FILE</span><span class="si">}</span><span class="s2">&#39;, or pass &quot;</span>
+<a id="__codelineno-0-126" name="__codelineno-0-126"></a>                <span class="s2">&quot;&#39;api_key=...&#39; to &#39;llm_client()&#39; directly.&quot;</span>
+<a id="__codelineno-0-127" name="__codelineno-0-127"></a>            <span class="p">)</span>
+<a id="__codelineno-0-128" name="__codelineno-0-128"></a>        <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;api_key&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">api_key</span>
+<a id="__codelineno-0-129" name="__codelineno-0-129"></a>    <span class="k">return</span> <span class="n">openai</span><span class="o">.</span><span class="n">OpenAI</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
           </details>
   </div>
@@ -2234,25 +2334,25 @@ result either as a byte array or a file handle to a binary content (<code>open(.
 
             <details class="quote">
               <summary>Source code in <code>ivcap_service/types.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-122">122</a></span>
-<span class="normal"><a href="#__codelineno-0-123">123</a></span>
-<span class="normal"><a href="#__codelineno-0-124">124</a></span>
-<span class="normal"><a href="#__codelineno-0-125">125</a></span>
-<span class="normal"><a href="#__codelineno-0-126">126</a></span>
-<span class="normal"><a href="#__codelineno-0-127">127</a></span>
-<span class="normal"><a href="#__codelineno-0-128">128</a></span>
-<span class="normal"><a href="#__codelineno-0-129">129</a></span>
-<span class="normal"><a href="#__codelineno-0-130">130</a></span>
-<span class="normal"><a href="#__codelineno-0-131">131</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-122" name="__codelineno-0-122"></a><span class="nd">@dataclass</span>
-<a id="__codelineno-0-123" name="__codelineno-0-123"></a><span class="k">class</span><span class="w"> </span><span class="nc">BinaryResult</span><span class="p">:</span>
-<a id="__codelineno-0-124" name="__codelineno-0-124"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;If the result of the tool is a non json serialisable object, return an</span>
-<a id="__codelineno-0-125" name="__codelineno-0-125"></a><span class="sd">    instance of this class indicating the content-type and the actual</span>
-<a id="__codelineno-0-126" name="__codelineno-0-126"></a><span class="sd">    result either as a byte array or a file handle to a binary content (`open(..., &quot;rb&quot;)`)&quot;&quot;&quot;</span>
-<a id="__codelineno-0-127" name="__codelineno-0-127"></a>
-<a id="__codelineno-0-128" name="__codelineno-0-128"></a>    <span class="n">content_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;Content type of result serialised&quot;</span><span class="p">)</span>
-<a id="__codelineno-0-129" name="__codelineno-0-129"></a>    <span class="n">content</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">BinaryIO</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
-<a id="__codelineno-0-130" name="__codelineno-0-130"></a>        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Content to send, either as byte array or file handle&quot;</span>
-<a id="__codelineno-0-131" name="__codelineno-0-131"></a>    <span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-132">132</a></span>
+<span class="normal"><a href="#__codelineno-0-133">133</a></span>
+<span class="normal"><a href="#__codelineno-0-134">134</a></span>
+<span class="normal"><a href="#__codelineno-0-135">135</a></span>
+<span class="normal"><a href="#__codelineno-0-136">136</a></span>
+<span class="normal"><a href="#__codelineno-0-137">137</a></span>
+<span class="normal"><a href="#__codelineno-0-138">138</a></span>
+<span class="normal"><a href="#__codelineno-0-139">139</a></span>
+<span class="normal"><a href="#__codelineno-0-140">140</a></span>
+<span class="normal"><a href="#__codelineno-0-141">141</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-132" name="__codelineno-0-132"></a><span class="nd">@dataclass</span>
+<a id="__codelineno-0-133" name="__codelineno-0-133"></a><span class="k">class</span><span class="w"> </span><span class="nc">BinaryResult</span><span class="p">:</span>
+<a id="__codelineno-0-134" name="__codelineno-0-134"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;If the result of the tool is a non json serialisable object, return an</span>
+<a id="__codelineno-0-135" name="__codelineno-0-135"></a><span class="sd">    instance of this class indicating the content-type and the actual</span>
+<a id="__codelineno-0-136" name="__codelineno-0-136"></a><span class="sd">    result either as a byte array or a file handle to a binary content (`open(..., &quot;rb&quot;)`)&quot;&quot;&quot;</span>
+<a id="__codelineno-0-137" name="__codelineno-0-137"></a>
+<a id="__codelineno-0-138" name="__codelineno-0-138"></a>    <span class="n">content_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;Content type of result serialised&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-139" name="__codelineno-0-139"></a>    <span class="n">content</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">BinaryIO</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+<a id="__codelineno-0-140" name="__codelineno-0-140"></a>        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Content to send, either as byte array or file handle&quot;</span>
+<a id="__codelineno-0-141" name="__codelineno-0-141"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
 
@@ -2265,6 +2365,110 @@ result either as a byte array or a file handle to a binary content (<code>open(.
 
 
 
+
+
+
+
+
+  </div>
+
+  </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="ivcap_service.types.ErrorCategory" class="doc doc-heading">
+          <code>ErrorCategory</code>
+
+
+<a href="#ivcap_service.types.ErrorCategory" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+  <div class="doc doc-contents ">
+          <p class="doc doc-class-bases">
+            Bases: <code>str</code>, <code><span title="enum.Enum">Enum</span></code></p>
+
+  
+      <p>Whose problem a failure is. Transports derive their own codes from this
+(HTTP status in <code>ivcap_lambda</code>, process exit code for <code>--request-file</code>).</p>
+
+            <details class="quote">
+              <summary>Source code in <code>ivcap_service/types.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-182">182</a></span>
+<span class="normal"><a href="#__codelineno-0-183">183</a></span>
+<span class="normal"><a href="#__codelineno-0-184">184</a></span>
+<span class="normal"><a href="#__codelineno-0-185">185</a></span>
+<span class="normal"><a href="#__codelineno-0-186">186</a></span>
+<span class="normal"><a href="#__codelineno-0-187">187</a></span>
+<span class="normal"><a href="#__codelineno-0-188">188</a></span>
+<span class="normal"><a href="#__codelineno-0-189">189</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-182" name="__codelineno-0-182"></a><span class="k">class</span><span class="w"> </span><span class="nc">ErrorCategory</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">Enum</span><span class="p">):</span>
+<a id="__codelineno-0-183" name="__codelineno-0-183"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Whose problem a failure is. Transports derive their own codes from this</span>
+<a id="__codelineno-0-184" name="__codelineno-0-184"></a><span class="sd">    (HTTP status in `ivcap_lambda`, process exit code for `--request-file`).&quot;&quot;&quot;</span>
+<a id="__codelineno-0-185" name="__codelineno-0-185"></a>
+<a id="__codelineno-0-186" name="__codelineno-0-186"></a>    <span class="n">INVALID_REQUEST</span> <span class="o">=</span> <span class="s2">&quot;invalid_request&quot;</span>
+<a id="__codelineno-0-187" name="__codelineno-0-187"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;The caller&#39;s request is wrong (`InputError`, request validation).&quot;&quot;&quot;</span>
+<a id="__codelineno-0-188" name="__codelineno-0-188"></a>    <span class="n">EXECUTION_FAILED</span> <span class="o">=</span> <span class="s2">&quot;execution_failed&quot;</span>
+<a id="__codelineno-0-189" name="__codelineno-0-189"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;The job failed for a reason on the service side.&quot;&quot;&quot;</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+
+  
+
+  <div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="ivcap_service.types.ErrorCategory.INVALID_REQUEST" class="doc doc-heading">
+          <code class="highlight language-python"><span class="n">INVALID_REQUEST</span> <span class="o">=</span> <span class="s1">&#39;invalid_request&#39;</span></code>
+  
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#ivcap_service.types.ErrorCategory.INVALID_REQUEST" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+  <div class="doc doc-contents ">
+  
+      <p>The caller's request is wrong (<code>InputError</code>, request validation).</p>
+  </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="ivcap_service.types.ErrorCategory.EXECUTION_FAILED" class="doc doc-heading">
+          <code class="highlight language-python"><span class="n">EXECUTION_FAILED</span> <span class="o">=</span> <span class="s1">&#39;execution_failed&#39;</span></code>
+  
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#ivcap_service.types.ErrorCategory.EXECUTION_FAILED" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+  <div class="doc doc-contents ">
+  
+      <p>The job failed for a reason on the service side.</p>
+  </div>
+
+</div>
 
 
 
@@ -2294,42 +2498,43 @@ result either as a byte array or a file handle to a binary content (<code>open(.
 
   
       <p>Pydantic model for execution errors.</p>
+<p>Serialised as <code>{"$schema": "urn:ivcap:schema.service.error.1", ...}</code>.</p>
 
             <details class="quote">
               <summary>Source code in <code>ivcap_service/types.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-140">140</a></span>
-<span class="normal"><a href="#__codelineno-0-141">141</a></span>
-<span class="normal"><a href="#__codelineno-0-142">142</a></span>
-<span class="normal"><a href="#__codelineno-0-143">143</a></span>
-<span class="normal"><a href="#__codelineno-0-144">144</a></span>
-<span class="normal"><a href="#__codelineno-0-145">145</a></span>
-<span class="normal"><a href="#__codelineno-0-146">146</a></span>
-<span class="normal"><a href="#__codelineno-0-147">147</a></span>
-<span class="normal"><a href="#__codelineno-0-148">148</a></span>
-<span class="normal"><a href="#__codelineno-0-149">149</a></span>
-<span class="normal"><a href="#__codelineno-0-150">150</a></span>
-<span class="normal"><a href="#__codelineno-0-151">151</a></span>
-<span class="normal"><a href="#__codelineno-0-152">152</a></span>
-<span class="normal"><a href="#__codelineno-0-153">153</a></span>
-<span class="normal"><a href="#__codelineno-0-154">154</a></span>
-<span class="normal"><a href="#__codelineno-0-155">155</a></span>
-<span class="normal"><a href="#__codelineno-0-156">156</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-140" name="__codelineno-0-140"></a><span class="k">class</span><span class="w"> </span><span class="nc">ExecutionError</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-<a id="__codelineno-0-141" name="__codelineno-0-141"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<a id="__codelineno-0-142" name="__codelineno-0-142"></a><span class="sd">    Pydantic model for execution errors.</span>
-<a id="__codelineno-0-143" name="__codelineno-0-143"></a><span class="sd">    &quot;&quot;&quot;</span>
-<a id="__codelineno-0-144" name="__codelineno-0-144"></a>
-<a id="__codelineno-0-145" name="__codelineno-0-145"></a>    <span class="n">jschema</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
-<a id="__codelineno-0-146" name="__codelineno-0-146"></a>        <span class="n">default</span><span class="o">=</span><span class="s2">&quot;urn:ivcap:schema.service.error.1&quot;</span><span class="p">,</span>
-<a id="__codelineno-0-147" name="__codelineno-0-147"></a>        <span class="n">validation_alias</span><span class="o">=</span><span class="s2">&quot;$schema&quot;</span><span class="p">,</span>
-<a id="__codelineno-0-148" name="__codelineno-0-148"></a>        <span class="n">serialization_alias</span><span class="o">=</span><span class="s2">&quot;$schema&quot;</span><span class="p">,</span>
-<a id="__codelineno-0-149" name="__codelineno-0-149"></a>    <span class="p">)</span>
-<a id="__codelineno-0-150" name="__codelineno-0-150"></a>    <span class="n">error</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;Error message&quot;</span><span class="p">)</span>
-<a id="__codelineno-0-151" name="__codelineno-0-151"></a>    <span class="nb">type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;Error type&quot;</span><span class="p">)</span>
-<a id="__codelineno-0-152" name="__codelineno-0-152"></a>    <span class="n">traceback</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;traceback&quot;</span><span class="p">)</span>
-<a id="__codelineno-0-153" name="__codelineno-0-153"></a>
-<a id="__codelineno-0-154" name="__codelineno-0-154"></a>    <span class="n">model_config</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-0-155" name="__codelineno-0-155"></a>        <span class="s2">&quot;populate_by_name&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-<a id="__codelineno-0-156" name="__codelineno-0-156"></a>    <span class="p">}</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-192">192</a></span>
+<span class="normal"><a href="#__codelineno-0-193">193</a></span>
+<span class="normal"><a href="#__codelineno-0-194">194</a></span>
+<span class="normal"><a href="#__codelineno-0-195">195</a></span>
+<span class="normal"><a href="#__codelineno-0-196">196</a></span>
+<span class="normal"><a href="#__codelineno-0-197">197</a></span>
+<span class="normal"><a href="#__codelineno-0-198">198</a></span>
+<span class="normal"><a href="#__codelineno-0-199">199</a></span>
+<span class="normal"><a href="#__codelineno-0-200">200</a></span>
+<span class="normal"><a href="#__codelineno-0-201">201</a></span>
+<span class="normal"><a href="#__codelineno-0-202">202</a></span>
+<span class="normal"><a href="#__codelineno-0-203">203</a></span>
+<span class="normal"><a href="#__codelineno-0-204">204</a></span>
+<span class="normal"><a href="#__codelineno-0-205">205</a></span>
+<span class="normal"><a href="#__codelineno-0-206">206</a></span>
+<span class="normal"><a href="#__codelineno-0-207">207</a></span>
+<span class="normal"><a href="#__codelineno-0-208">208</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-192" name="__codelineno-0-192"></a><span class="nd">@with_schema</span><span class="p">(</span><span class="n">ERROR_SCHEMA</span><span class="p">,</span> <span class="n">aspect_refs</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-0-193" name="__codelineno-0-193"></a><span class="k">class</span><span class="w"> </span><span class="nc">ExecutionError</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<a id="__codelineno-0-194" name="__codelineno-0-194"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<a id="__codelineno-0-195" name="__codelineno-0-195"></a><span class="sd">    Pydantic model for execution errors.</span>
+<a id="__codelineno-0-196" name="__codelineno-0-196"></a>
+<a id="__codelineno-0-197" name="__codelineno-0-197"></a><span class="sd">    Serialised as ``{&quot;$schema&quot;: &quot;urn:ivcap:schema.service.error.1&quot;, ...}``.</span>
+<a id="__codelineno-0-198" name="__codelineno-0-198"></a><span class="sd">    &quot;&quot;&quot;</span>
+<a id="__codelineno-0-199" name="__codelineno-0-199"></a>
+<a id="__codelineno-0-200" name="__codelineno-0-200"></a>    <span class="n">error</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;Error message&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-201" name="__codelineno-0-201"></a>    <span class="nb">type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;Error type (name of the exception class)&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-202" name="__codelineno-0-202"></a>    <span class="n">category</span><span class="p">:</span> <span class="n">ErrorCategory</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+<a id="__codelineno-0-203" name="__codelineno-0-203"></a>        <span class="n">default</span><span class="o">=</span><span class="n">ErrorCategory</span><span class="o">.</span><span class="n">EXECUTION_FAILED</span><span class="p">,</span>
+<a id="__codelineno-0-204" name="__codelineno-0-204"></a>        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Whose problem this is: the caller&#39;s request or the service&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-205" name="__codelineno-0-205"></a>    <span class="p">)</span>
+<a id="__codelineno-0-206" name="__codelineno-0-206"></a>    <span class="n">traceback</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+<a id="__codelineno-0-207" name="__codelineno-0-207"></a>        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;traceback (internal failures only)&quot;</span>
+<a id="__codelineno-0-208" name="__codelineno-0-208"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
 
@@ -2370,17 +2575,19 @@ result either as a byte array or a file handle to a binary content (<code>open(.
             Bases: <code><a class="autorefs autorefs-internal" title="ivcap_service.types.ExecutionError" href="#ivcap_service.types.ExecutionError">ExecutionError</a></code></p>
 
   
-      <p>Execution error tied to a specific request parameter.</p>
+      <p>Execution error tied to a specific request parameter (always a caller error).</p>
 
             <details class="quote">
               <summary>Source code in <code>ivcap_service/types.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-159">159</a></span>
-<span class="normal"><a href="#__codelineno-0-160">160</a></span>
-<span class="normal"><a href="#__codelineno-0-161">161</a></span>
-<span class="normal"><a href="#__codelineno-0-162">162</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-159" name="__codelineno-0-159"></a><span class="k">class</span><span class="w"> </span><span class="nc">ParameterExecutionError</span><span class="p">(</span><span class="n">ExecutionError</span><span class="p">):</span>
-<a id="__codelineno-0-160" name="__codelineno-0-160"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Execution error tied to a specific request parameter.&quot;&quot;&quot;</span>
-<a id="__codelineno-0-161" name="__codelineno-0-161"></a>
-<a id="__codelineno-0-162" name="__codelineno-0-162"></a>    <span class="n">parameter</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;Name of the parameter in the request&quot;</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-211">211</a></span>
+<span class="normal"><a href="#__codelineno-0-212">212</a></span>
+<span class="normal"><a href="#__codelineno-0-213">213</a></span>
+<span class="normal"><a href="#__codelineno-0-214">214</a></span>
+<span class="normal"><a href="#__codelineno-0-215">215</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-211" name="__codelineno-0-211"></a><span class="k">class</span><span class="w"> </span><span class="nc">ParameterExecutionError</span><span class="p">(</span><span class="n">ExecutionError</span><span class="p">):</span>
+<a id="__codelineno-0-212" name="__codelineno-0-212"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Execution error tied to a specific request parameter (always a caller error).&quot;&quot;&quot;</span>
+<a id="__codelineno-0-213" name="__codelineno-0-213"></a>
+<a id="__codelineno-0-214" name="__codelineno-0-214"></a>    <span class="n">category</span><span class="p">:</span> <span class="n">ErrorCategory</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="n">ErrorCategory</span><span class="o">.</span><span class="n">INVALID_REQUEST</span><span class="p">)</span>
+<a id="__codelineno-0-215" name="__codelineno-0-215"></a>    <span class="n">parameter</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;Name of the parameter in the request&quot;</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
 
@@ -2427,7 +2634,22 @@ aspect URNs are declared as 'AspectUrn' (see 'ivcap_service.aspect_ref').</p>
 
           <details class="quote">
             <summary>Source code in <code>ivcap_service/types.py</code></summary>
-            <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-165">165</a></span>
+            <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-150">150</a></span>
+<span class="normal"><a href="#__codelineno-0-151">151</a></span>
+<span class="normal"><a href="#__codelineno-0-152">152</a></span>
+<span class="normal"><a href="#__codelineno-0-153">153</a></span>
+<span class="normal"><a href="#__codelineno-0-154">154</a></span>
+<span class="normal"><a href="#__codelineno-0-155">155</a></span>
+<span class="normal"><a href="#__codelineno-0-156">156</a></span>
+<span class="normal"><a href="#__codelineno-0-157">157</a></span>
+<span class="normal"><a href="#__codelineno-0-158">158</a></span>
+<span class="normal"><a href="#__codelineno-0-159">159</a></span>
+<span class="normal"><a href="#__codelineno-0-160">160</a></span>
+<span class="normal"><a href="#__codelineno-0-161">161</a></span>
+<span class="normal"><a href="#__codelineno-0-162">162</a></span>
+<span class="normal"><a href="#__codelineno-0-163">163</a></span>
+<span class="normal"><a href="#__codelineno-0-164">164</a></span>
+<span class="normal"><a href="#__codelineno-0-165">165</a></span>
 <span class="normal"><a href="#__codelineno-0-166">166</a></span>
 <span class="normal"><a href="#__codelineno-0-167">167</a></span>
 <span class="normal"><a href="#__codelineno-0-168">168</a></span>
@@ -2440,50 +2662,143 @@ aspect URNs are declared as 'AspectUrn' (see 'ivcap_service.aspect_ref').</p>
 <span class="normal"><a href="#__codelineno-0-175">175</a></span>
 <span class="normal"><a href="#__codelineno-0-176">176</a></span>
 <span class="normal"><a href="#__codelineno-0-177">177</a></span>
-<span class="normal"><a href="#__codelineno-0-178">178</a></span>
-<span class="normal"><a href="#__codelineno-0-179">179</a></span>
-<span class="normal"><a href="#__codelineno-0-180">180</a></span>
-<span class="normal"><a href="#__codelineno-0-181">181</a></span>
-<span class="normal"><a href="#__codelineno-0-182">182</a></span>
-<span class="normal"><a href="#__codelineno-0-183">183</a></span>
-<span class="normal"><a href="#__codelineno-0-184">184</a></span>
-<span class="normal"><a href="#__codelineno-0-185">185</a></span>
-<span class="normal"><a href="#__codelineno-0-186">186</a></span>
-<span class="normal"><a href="#__codelineno-0-187">187</a></span>
-<span class="normal"><a href="#__codelineno-0-188">188</a></span>
-<span class="normal"><a href="#__codelineno-0-189">189</a></span>
-<span class="normal"><a href="#__codelineno-0-190">190</a></span>
-<span class="normal"><a href="#__codelineno-0-191">191</a></span>
-<span class="normal"><a href="#__codelineno-0-192">192</a></span>
-<span class="normal"><a href="#__codelineno-0-193">193</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-165" name="__codelineno-0-165"></a><span class="k">def</span><span class="w"> </span><span class="nf">with_schema</span><span class="p">(</span><span class="n">schema_uri</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">aspect_refs</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
-<a id="__codelineno-0-166" name="__codelineno-0-166"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Class decorator adding a &#39;$schema&#39; field fixed to &#39;schema_uri&#39;.</span>
-<a id="__codelineno-0-167" name="__codelineno-0-167"></a>
-<a id="__codelineno-0-168" name="__codelineno-0-168"></a><span class="sd">    Unless &#39;aspect_refs&#39; is False, aspect references of the form</span>
-<a id="__codelineno-0-169" name="__codelineno-0-169"></a><span class="sd">    &#39;urn:ivcap:aspect:&lt;uuid&gt;#&lt;json-pointer&gt;&#39; in the input are replaced by</span>
-<a id="__codelineno-0-170" name="__codelineno-0-170"></a><span class="sd">    the referenced aspect value before validation. Fields holding actual</span>
-<a id="__codelineno-0-171" name="__codelineno-0-171"></a><span class="sd">    aspect URNs are declared as &#39;AspectUrn&#39; (see &#39;ivcap_service.aspect_ref&#39;).</span>
-<a id="__codelineno-0-172" name="__codelineno-0-172"></a><span class="sd">    &quot;&quot;&quot;</span>
-<a id="__codelineno-0-173" name="__codelineno-0-173"></a>
-<a id="__codelineno-0-174" name="__codelineno-0-174"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">decorator</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
-<a id="__codelineno-0-175" name="__codelineno-0-175"></a>        <span class="k">class</span><span class="w"> </span><span class="nc">_SchemaField</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-<a id="__codelineno-0-176" name="__codelineno-0-176"></a>            <span class="n">schema_</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="n">schema_uri</span><span class="p">,</span> <span class="n">alias</span><span class="o">=</span><span class="s2">&quot;$schema&quot;</span><span class="p">)</span>
-<a id="__codelineno-0-177" name="__codelineno-0-177"></a>            <span class="n">model_config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;populate_by_name&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;serialize_by_alias&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
-<a id="__codelineno-0-178" name="__codelineno-0-178"></a>
-<a id="__codelineno-0-179" name="__codelineno-0-179"></a>            <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">&quot;schema_&quot;</span><span class="p">)</span>
-<a id="__codelineno-0-180" name="__codelineno-0-180"></a>            <span class="nd">@classmethod</span>
-<a id="__codelineno-0-181" name="__codelineno-0-181"></a>            <span class="k">def</span><span class="w"> </span><span class="nf">_check_schema</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
-<a id="__codelineno-0-182" name="__codelineno-0-182"></a>                <span class="k">if</span> <span class="n">v</span> <span class="o">!=</span> <span class="n">schema_uri</span><span class="p">:</span>
-<a id="__codelineno-0-183" name="__codelineno-0-183"></a>                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;$schema must be </span><span class="si">{</span><span class="n">schema_uri</span><span class="si">!r}</span><span class="s2">, got </span><span class="si">{</span><span class="n">v</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-0-184" name="__codelineno-0-184"></a>                <span class="k">return</span> <span class="n">v</span>
-<a id="__codelineno-0-185" name="__codelineno-0-185"></a>
-<a id="__codelineno-0-186" name="__codelineno-0-186"></a>        <span class="n">ns</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;__module__&quot;</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__module__</span><span class="p">}</span>
-<a id="__codelineno-0-187" name="__codelineno-0-187"></a>        <span class="k">if</span> <span class="n">aspect_refs</span><span class="p">:</span>
-<a id="__codelineno-0-188" name="__codelineno-0-188"></a>            <span class="n">ns</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">aspect_refs_namespace</span><span class="p">())</span>
-<a id="__codelineno-0-189" name="__codelineno-0-189"></a>        <span class="n">Wrapped</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">_SchemaField</span><span class="p">),</span> <span class="n">ns</span><span class="p">)</span>
-<a id="__codelineno-0-190" name="__codelineno-0-190"></a>        <span class="n">Wrapped</span><span class="o">.</span><span class="vm">__qualname__</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="s2">&quot;__qualname__&quot;</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
-<a id="__codelineno-0-191" name="__codelineno-0-191"></a>        <span class="k">return</span> <span class="n">Wrapped</span>
-<a id="__codelineno-0-192" name="__codelineno-0-192"></a>
-<a id="__codelineno-0-193" name="__codelineno-0-193"></a>    <span class="k">return</span> <span class="n">decorator</span>
+<span class="normal"><a href="#__codelineno-0-178">178</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-150" name="__codelineno-0-150"></a><span class="k">def</span><span class="w"> </span><span class="nf">with_schema</span><span class="p">(</span><span class="n">schema_uri</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">aspect_refs</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+<a id="__codelineno-0-151" name="__codelineno-0-151"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Class decorator adding a &#39;$schema&#39; field fixed to &#39;schema_uri&#39;.</span>
+<a id="__codelineno-0-152" name="__codelineno-0-152"></a>
+<a id="__codelineno-0-153" name="__codelineno-0-153"></a><span class="sd">    Unless &#39;aspect_refs&#39; is False, aspect references of the form</span>
+<a id="__codelineno-0-154" name="__codelineno-0-154"></a><span class="sd">    &#39;urn:ivcap:aspect:&lt;uuid&gt;#&lt;json-pointer&gt;&#39; in the input are replaced by</span>
+<a id="__codelineno-0-155" name="__codelineno-0-155"></a><span class="sd">    the referenced aspect value before validation. Fields holding actual</span>
+<a id="__codelineno-0-156" name="__codelineno-0-156"></a><span class="sd">    aspect URNs are declared as &#39;AspectUrn&#39; (see &#39;ivcap_service.aspect_ref&#39;).</span>
+<a id="__codelineno-0-157" name="__codelineno-0-157"></a><span class="sd">    &quot;&quot;&quot;</span>
+<a id="__codelineno-0-158" name="__codelineno-0-158"></a>
+<a id="__codelineno-0-159" name="__codelineno-0-159"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">decorator</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+<a id="__codelineno-0-160" name="__codelineno-0-160"></a>        <span class="k">class</span><span class="w"> </span><span class="nc">_SchemaField</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<a id="__codelineno-0-161" name="__codelineno-0-161"></a>            <span class="n">schema_</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="n">schema_uri</span><span class="p">,</span> <span class="n">alias</span><span class="o">=</span><span class="s2">&quot;$schema&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-162" name="__codelineno-0-162"></a>            <span class="n">model_config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;populate_by_name&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;serialize_by_alias&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+<a id="__codelineno-0-163" name="__codelineno-0-163"></a>
+<a id="__codelineno-0-164" name="__codelineno-0-164"></a>            <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">&quot;schema_&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-165" name="__codelineno-0-165"></a>            <span class="nd">@classmethod</span>
+<a id="__codelineno-0-166" name="__codelineno-0-166"></a>            <span class="k">def</span><span class="w"> </span><span class="nf">_check_schema</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+<a id="__codelineno-0-167" name="__codelineno-0-167"></a>                <span class="k">if</span> <span class="n">v</span> <span class="o">!=</span> <span class="n">schema_uri</span><span class="p">:</span>
+<a id="__codelineno-0-168" name="__codelineno-0-168"></a>                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;$schema must be </span><span class="si">{</span><span class="n">schema_uri</span><span class="si">!r}</span><span class="s2">, got </span><span class="si">{</span><span class="n">v</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-169" name="__codelineno-0-169"></a>                <span class="k">return</span> <span class="n">v</span>
+<a id="__codelineno-0-170" name="__codelineno-0-170"></a>
+<a id="__codelineno-0-171" name="__codelineno-0-171"></a>        <span class="n">ns</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;__module__&quot;</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__module__</span><span class="p">}</span>
+<a id="__codelineno-0-172" name="__codelineno-0-172"></a>        <span class="k">if</span> <span class="n">aspect_refs</span><span class="p">:</span>
+<a id="__codelineno-0-173" name="__codelineno-0-173"></a>            <span class="n">ns</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">aspect_refs_namespace</span><span class="p">())</span>
+<a id="__codelineno-0-174" name="__codelineno-0-174"></a>        <span class="n">Wrapped</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">_SchemaField</span><span class="p">),</span> <span class="n">ns</span><span class="p">)</span>
+<a id="__codelineno-0-175" name="__codelineno-0-175"></a>        <span class="n">Wrapped</span><span class="o">.</span><span class="vm">__qualname__</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="s2">&quot;__qualname__&quot;</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+<a id="__codelineno-0-176" name="__codelineno-0-176"></a>        <span class="k">return</span> <span class="n">Wrapped</span>
+<a id="__codelineno-0-177" name="__codelineno-0-177"></a>
+<a id="__codelineno-0-178" name="__codelineno-0-178"></a>    <span class="k">return</span> <span class="n">decorator</span>
+</code></pre></div></td></tr></table></div>
+          </details>
+  </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+
+<h3 id="ivcap_service.types.error_from_exception" class="doc doc-heading">
+          <code class="highlight language-python"><span class="n">error_from_exception</span><span class="p">(</span><span class="n">ex</span><span class="p">)</span></code>
+
+<a href="#ivcap_service.types.error_from_exception" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+  <div class="doc doc-contents ">
+  
+      <p>Convert an exception raised while handling a job into an error result.</p>
+<p>The one place that decides how a failure is reported, so that all
+libraries agree:</p>
+<ul>
+<li><code>InputError</code> - the caller's request was wrong. <code>category</code> is
+  <code>invalid_request</code>, only the message is reported (no traceback), as a
+  <code>ParameterExecutionError</code> if the exception names a <code>parameter</code>.</li>
+<li>pydantic <code>ValidationError</code> - the request did not match the input model.
+  Same as above, with the offending field as <code>parameter</code>.</li>
+<li>anything else - an internal failure (<code>execution_failed</code>) with its traceback.</li>
+</ul>
+<p>Callers should log the first two at INFO (they are not a problem of the
+service) and everything else as a failure.</p>
+
+          <details class="quote">
+            <summary>Source code in <code>ivcap_service/types.py</code></summary>
+            <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-218">218</a></span>
+<span class="normal"><a href="#__codelineno-0-219">219</a></span>
+<span class="normal"><a href="#__codelineno-0-220">220</a></span>
+<span class="normal"><a href="#__codelineno-0-221">221</a></span>
+<span class="normal"><a href="#__codelineno-0-222">222</a></span>
+<span class="normal"><a href="#__codelineno-0-223">223</a></span>
+<span class="normal"><a href="#__codelineno-0-224">224</a></span>
+<span class="normal"><a href="#__codelineno-0-225">225</a></span>
+<span class="normal"><a href="#__codelineno-0-226">226</a></span>
+<span class="normal"><a href="#__codelineno-0-227">227</a></span>
+<span class="normal"><a href="#__codelineno-0-228">228</a></span>
+<span class="normal"><a href="#__codelineno-0-229">229</a></span>
+<span class="normal"><a href="#__codelineno-0-230">230</a></span>
+<span class="normal"><a href="#__codelineno-0-231">231</a></span>
+<span class="normal"><a href="#__codelineno-0-232">232</a></span>
+<span class="normal"><a href="#__codelineno-0-233">233</a></span>
+<span class="normal"><a href="#__codelineno-0-234">234</a></span>
+<span class="normal"><a href="#__codelineno-0-235">235</a></span>
+<span class="normal"><a href="#__codelineno-0-236">236</a></span>
+<span class="normal"><a href="#__codelineno-0-237">237</a></span>
+<span class="normal"><a href="#__codelineno-0-238">238</a></span>
+<span class="normal"><a href="#__codelineno-0-239">239</a></span>
+<span class="normal"><a href="#__codelineno-0-240">240</a></span>
+<span class="normal"><a href="#__codelineno-0-241">241</a></span>
+<span class="normal"><a href="#__codelineno-0-242">242</a></span>
+<span class="normal"><a href="#__codelineno-0-243">243</a></span>
+<span class="normal"><a href="#__codelineno-0-244">244</a></span>
+<span class="normal"><a href="#__codelineno-0-245">245</a></span>
+<span class="normal"><a href="#__codelineno-0-246">246</a></span>
+<span class="normal"><a href="#__codelineno-0-247">247</a></span>
+<span class="normal"><a href="#__codelineno-0-248">248</a></span>
+<span class="normal"><a href="#__codelineno-0-249">249</a></span>
+<span class="normal"><a href="#__codelineno-0-250">250</a></span>
+<span class="normal"><a href="#__codelineno-0-251">251</a></span>
+<span class="normal"><a href="#__codelineno-0-252">252</a></span>
+<span class="normal"><a href="#__codelineno-0-253">253</a></span>
+<span class="normal"><a href="#__codelineno-0-254">254</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-218" name="__codelineno-0-218"></a><span class="k">def</span><span class="w"> </span><span class="nf">error_from_exception</span><span class="p">(</span><span class="n">ex</span><span class="p">:</span> <span class="ne">BaseException</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ExecutionError</span><span class="p">:</span>
+<a id="__codelineno-0-219" name="__codelineno-0-219"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert an exception raised while handling a job into an error result.</span>
+<a id="__codelineno-0-220" name="__codelineno-0-220"></a>
+<a id="__codelineno-0-221" name="__codelineno-0-221"></a><span class="sd">    The one place that decides how a failure is reported, so that all</span>
+<a id="__codelineno-0-222" name="__codelineno-0-222"></a><span class="sd">    libraries agree:</span>
+<a id="__codelineno-0-223" name="__codelineno-0-223"></a>
+<a id="__codelineno-0-224" name="__codelineno-0-224"></a><span class="sd">    * `InputError` - the caller&#39;s request was wrong. `category` is</span>
+<a id="__codelineno-0-225" name="__codelineno-0-225"></a><span class="sd">      `invalid_request`, only the message is reported (no traceback), as a</span>
+<a id="__codelineno-0-226" name="__codelineno-0-226"></a><span class="sd">      `ParameterExecutionError` if the exception names a `parameter`.</span>
+<a id="__codelineno-0-227" name="__codelineno-0-227"></a><span class="sd">    * pydantic `ValidationError` - the request did not match the input model.</span>
+<a id="__codelineno-0-228" name="__codelineno-0-228"></a><span class="sd">      Same as above, with the offending field as `parameter`.</span>
+<a id="__codelineno-0-229" name="__codelineno-0-229"></a><span class="sd">    * anything else - an internal failure (`execution_failed`) with its traceback.</span>
+<a id="__codelineno-0-230" name="__codelineno-0-230"></a>
+<a id="__codelineno-0-231" name="__codelineno-0-231"></a><span class="sd">    Callers should log the first two at INFO (they are not a problem of the</span>
+<a id="__codelineno-0-232" name="__codelineno-0-232"></a><span class="sd">    service) and everything else as a failure.</span>
+<a id="__codelineno-0-233" name="__codelineno-0-233"></a><span class="sd">    &quot;&quot;&quot;</span>
+<a id="__codelineno-0-234" name="__codelineno-0-234"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ex</span><span class="p">,</span> <span class="n">InputError</span><span class="p">):</span>
+<a id="__codelineno-0-235" name="__codelineno-0-235"></a>        <span class="k">if</span> <span class="n">ex</span><span class="o">.</span><span class="n">parameter</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-0-236" name="__codelineno-0-236"></a>            <span class="k">return</span> <span class="n">ExecutionError</span><span class="p">(</span>
+<a id="__codelineno-0-237" name="__codelineno-0-237"></a>                <span class="n">error</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">ex</span><span class="p">),</span>
+<a id="__codelineno-0-238" name="__codelineno-0-238"></a>                <span class="nb">type</span><span class="o">=</span><span class="nb">type</span><span class="p">(</span><span class="n">ex</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
+<a id="__codelineno-0-239" name="__codelineno-0-239"></a>                <span class="n">category</span><span class="o">=</span><span class="n">ErrorCategory</span><span class="o">.</span><span class="n">INVALID_REQUEST</span><span class="p">,</span>
+<a id="__codelineno-0-240" name="__codelineno-0-240"></a>            <span class="p">)</span>
+<a id="__codelineno-0-241" name="__codelineno-0-241"></a>        <span class="k">return</span> <span class="n">ParameterExecutionError</span><span class="p">(</span>
+<a id="__codelineno-0-242" name="__codelineno-0-242"></a>            <span class="n">error</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">ex</span><span class="p">),</span> <span class="nb">type</span><span class="o">=</span><span class="nb">type</span><span class="p">(</span><span class="n">ex</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">parameter</span><span class="o">=</span><span class="n">ex</span><span class="o">.</span><span class="n">parameter</span>
+<a id="__codelineno-0-243" name="__codelineno-0-243"></a>        <span class="p">)</span>
+<a id="__codelineno-0-244" name="__codelineno-0-244"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ex</span><span class="p">,</span> <span class="n">ValidationError</span><span class="p">):</span>
+<a id="__codelineno-0-245" name="__codelineno-0-245"></a>        <span class="n">errs</span> <span class="o">=</span> <span class="n">ex</span><span class="o">.</span><span class="n">errors</span><span class="p">()</span>
+<a id="__codelineno-0-246" name="__codelineno-0-246"></a>        <span class="n">loc</span> <span class="o">=</span> <span class="s2">&quot;.&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">errs</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;loc&quot;</span><span class="p">])</span> <span class="k">if</span> <span class="n">errs</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+<a id="__codelineno-0-247" name="__codelineno-0-247"></a>        <span class="k">return</span> <span class="n">ParameterExecutionError</span><span class="p">(</span>
+<a id="__codelineno-0-248" name="__codelineno-0-248"></a>            <span class="n">error</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">ex</span><span class="p">),</span> <span class="nb">type</span><span class="o">=</span><span class="nb">type</span><span class="p">(</span><span class="n">ex</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">parameter</span><span class="o">=</span><span class="n">loc</span> <span class="ow">or</span> <span class="s2">&quot;in-content&quot;</span>
+<a id="__codelineno-0-249" name="__codelineno-0-249"></a>        <span class="p">)</span>
+<a id="__codelineno-0-250" name="__codelineno-0-250"></a>    <span class="k">return</span> <span class="n">ExecutionError</span><span class="p">(</span>
+<a id="__codelineno-0-251" name="__codelineno-0-251"></a>        <span class="n">error</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">ex</span><span class="p">),</span>
+<a id="__codelineno-0-252" name="__codelineno-0-252"></a>        <span class="nb">type</span><span class="o">=</span><span class="nb">type</span><span class="p">(</span><span class="n">ex</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
+<a id="__codelineno-0-253" name="__codelineno-0-253"></a>        <span class="n">traceback</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">traceback</span><span class="o">.</span><span class="n">format_exception</span><span class="p">(</span><span class="n">ex</span><span class="p">)),</span>
+<a id="__codelineno-0-254" name="__codelineno-0-254"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
           </details>
   </div>
