@@ -30,10 +30,11 @@ from .ivcap import (
     set_sidecar_delivery_disabled,
     verify_result,
 )
+from .job_file import JobFileOptions, add_job_file_arguments, run_job_file
 from .logger import getLogger
 from .openobserve import init_openobserve_from_env, maybe_create_runtime_metrics
 from .tool_definition import print_tool_definition  # Import the requests library
-from .types import ExecutionError, ParameterExecutionError
+from .types import ExecutionError, error_from_exception
 from .utils import get_function_return_type, get_input_type
 from .version import get_version
 
@@ -59,14 +60,23 @@ def _job_span(job_id: str, service_id: str | None = None):
         from opentelemetry import trace
 
         tracer = trace.get_tracer("ivcap_service.service")
-        with tracer.start_as_current_span("ivcap.job") as span:
-            span.set_attribute("ivcap.job_id", job_id)
-            if service_id:
-                span.set_attribute("ivcap.service_id", service_id)
-            yield span
+        span_cm = tracer.start_as_current_span("ivcap.job")
     except Exception:
         # No OTEL installed/configured (or other OTEL issue) => proceed without a span.
         yield None
+        return
+
+    # Only the span *setup* is best-effort: exceptions raised by the job body
+    # must propagate (a second `yield` inside an `except` would turn them into
+    # "generator didn't stop after throw()").
+    with span_cm as span:
+        try:
+            span.set_attribute("ivcap.job_id", job_id)
+            if service_id:
+                span.set_attribute("ivcap.service_id", service_id)
+        except Exception:
+            pass
+        yield span
 
 
 def _span_set_outcome(
@@ -295,17 +305,10 @@ def do_job(job: Any, svc_ctxt: ServiceContext, job_authorization: str | None = N
 
     except InputError as ex:
         logger.info("%s: input error - %s", job_id, ex)
-        if ex.parameter is None:
-            resp = ExecutionError(error=str(ex), type=type(ex).__name__)
-        else:
-            resp = ParameterExecutionError(
-                error=str(ex), type=type(ex).__name__, parameter=ex.parameter
-            )
+        resp = error_from_exception(ex)
     except BaseException as ex:
         logger.warning(f"{job_id}: failed - '{ex}'")
-        resp = ExecutionError(
-            error=str(ex), type=type(ex).__name__, traceback=traceback.format_exc()
-        )
+        resp = error_from_exception(ex)
     return resp
 
 
@@ -369,11 +372,7 @@ def start_batch_service(
         action="store_true",
         help="Print tool description to stdout",
     )
-    parser.add_argument(
-        "--test-file",
-        type=str,
-        help="path to job file for testing service, or '-' to read the job from stdin",
-    )
+    add_job_file_arguments(parser)
     parser.add_argument(
         "--without-sidecar",
         action="store_true",
@@ -412,7 +411,9 @@ def start_batch_service(
         "y",
         "on",
     )
-    if args.without_sidecar or env_without_sidecar:
+    job_opts = JobFileOptions.from_args(parser, args)
+    # A plain `--request-file` run is purely local: never talk to a sidecar.
+    if args.without_sidecar or env_without_sidecar or job_opts.is_plain_request:
         logger.info(
             "without-sidecar set - events/results will not be delivered to the sidecar"
         )
@@ -441,22 +442,20 @@ def start_batch_service(
     # `httpx.request()`/`requests.get()`) get the job-id/auth headers
     # and proxy rerouting applied, same as in the real service loop.
     set_context(lambda: svc_ctxt.job_context)
-    if args.test_file is not None:
-        from .utils import file_to_json
+    if job_opts.active:
 
-        job = (
-            json.load(sys.stdin)
-            if args.test_file == "-"
-            else file_to_json(args.test_file)
-        )
-        job_id = job.get("id", "unknown_job_id")
-        with _job_span(job_id, _get_service_id()):
-            res = do_job(job, svc_ctxt)
-        if get_ivcap_url() is not None:
-            result = verify_result(res, job["id"], logger)
-            push_result(result, job["id"], None)
+        def _execute(job: dict[str, Any]):
+            job_id = job.get("id", "unknown_job_id")
+            with _job_span(job_id, _get_service_id()):
+                res = do_job(job, svc_ctxt)
+            if not job_opts.is_plain_request and get_ivcap_url() is not None:
+                result = verify_result(res, job_id, logger)
+                push_result(result, job_id, None)
+            return res
 
-        print(res.model_dump_json(indent=2, by_alias=True))
+        code = run_job_file(job_opts, _execute)
+        if code != 0:
+            sys.exit(code)
     else:
         # Resolve the effective tri-state telemetry setting. Precedence:
         # explicit CLI flags > the `with_telemetry` kwarg passed to

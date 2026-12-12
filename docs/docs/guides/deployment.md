@@ -52,6 +52,30 @@ are silently skipped instead of retrying/warning:
 python my_service.py --test-file job.json --without-sidecar
 ```
 
+### Running a Single Request from the Command Line
+
+`--request-file` runs the service once on a *plain request* - just the JSON
+that your input model describes, without the job envelope that `--test-file`
+needs - and exits. It never contacts a sidecar, which makes it suitable for
+scripts and workflow engines (e.g. one step of a Nextflow pipeline):
+
+```bash
+python my_service.py --request-file request.json --result-file result.json
+echo '{"value": "hi"}' | python my_service.py --request-file -   # result on stdout
+```
+
+- `--result-file PATH` writes the result there (atomically) instead of stdout.
+  It also works with `--test-file`.
+- `--request-file` and `--test-file` are mutually exclusive.
+- The exit code reports the outcome, and on any failure the result holds an
+  error document (see [Error Handling](error-handling.md#error-results)):
+
+| Exit code | Meaning |
+|-----------|---------|
+| `0` | success |
+| `1` | the job failed (`category: execution_failed`) |
+| `2` | the request was unusable: file unreadable or not JSON, validation failed, or the worker raised `InputError` (`category: invalid_request`) |
+
 ### Production Environment
 
 Set environment variables in your deployment:

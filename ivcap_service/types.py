@@ -4,14 +4,24 @@
 # found in the LICENSE file. See the AUTHORS file for names of contributors.
 #
 import os
+import traceback
 from dataclasses import dataclass
+from enum import Enum
 from typing import TYPE_CHECKING, Any, BinaryIO, cast
 
 from ivcap_client.ivcap import IVCAP
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    PrivateAttr,
+    ValidationError,
+    field_validator,
+)
 
 from .aspect_ref import aspect_refs_namespace
 from .events import EventReporter
+from .exceptions import InputError
 
 if TYPE_CHECKING:
     import openai
@@ -137,31 +147,6 @@ class IvcapResult(BinaryResult):
     raw: Any = None
 
 
-class ExecutionError(BaseModel):
-    """
-    Pydantic model for execution errors.
-    """
-
-    jschema: str = Field(
-        default="urn:ivcap:schema.service.error.1",
-        validation_alias="$schema",
-        serialization_alias="$schema",
-    )
-    error: str = Field(description="Error message")
-    type: str = Field(description="Error type")
-    traceback: str | None = Field(default=None, description="traceback")
-
-    model_config = {
-        "populate_by_name": True,
-    }
-
-
-class ParameterExecutionError(ExecutionError):
-    """Execution error tied to a specific request parameter."""
-
-    parameter: str = Field(description="Name of the parameter in the request")
-
-
 def with_schema(schema_uri: str, *, aspect_refs: bool = True):
     """Class decorator adding a '$schema' field fixed to 'schema_uri'.
 
@@ -191,3 +176,79 @@ def with_schema(schema_uri: str, *, aspect_refs: bool = True):
         return Wrapped
 
     return decorator
+ERROR_SCHEMA = "urn:ivcap:schema.service.error.1"
+
+
+class ErrorCategory(str, Enum):
+    """Whose problem a failure is. Transports derive their own codes from this
+    (HTTP status in `ivcap_lambda`, process exit code for `--request-file`)."""
+
+    INVALID_REQUEST = "invalid_request"
+    """The caller's request is wrong (`InputError`, request validation)."""
+    EXECUTION_FAILED = "execution_failed"
+    """The job failed for a reason on the service side."""
+
+
+@with_schema(ERROR_SCHEMA, aspect_refs=False)
+class ExecutionError(BaseModel):
+    """
+    Pydantic model for execution errors.
+
+    Serialised as ``{"$schema": "urn:ivcap:schema.service.error.1", ...}``.
+    """
+
+    error: str = Field(description="Error message")
+    type: str = Field(description="Error type (name of the exception class)")
+    category: ErrorCategory = Field(
+        default=ErrorCategory.EXECUTION_FAILED,
+        description="Whose problem this is: the caller's request or the service",
+    )
+    traceback: str | None = Field(
+        default=None, description="traceback (internal failures only)"
+    )
+
+
+class ParameterExecutionError(ExecutionError):
+    """Execution error tied to a specific request parameter (always a caller error)."""
+
+    category: ErrorCategory = Field(default=ErrorCategory.INVALID_REQUEST)
+    parameter: str = Field(description="Name of the parameter in the request")
+
+
+def error_from_exception(ex: BaseException) -> ExecutionError:
+    """Convert an exception raised while handling a job into an error result.
+
+    The one place that decides how a failure is reported, so that all
+    libraries agree:
+
+    * `InputError` - the caller's request was wrong. `category` is
+      `invalid_request`, only the message is reported (no traceback), as a
+      `ParameterExecutionError` if the exception names a `parameter`.
+    * pydantic `ValidationError` - the request did not match the input model.
+      Same as above, with the offending field as `parameter`.
+    * anything else - an internal failure (`execution_failed`) with its traceback.
+
+    Callers should log the first two at INFO (they are not a problem of the
+    service) and everything else as a failure.
+    """
+    if isinstance(ex, InputError):
+        if ex.parameter is None:
+            return ExecutionError(
+                error=str(ex),
+                type=type(ex).__name__,
+                category=ErrorCategory.INVALID_REQUEST,
+            )
+        return ParameterExecutionError(
+            error=str(ex), type=type(ex).__name__, parameter=ex.parameter
+        )
+    if isinstance(ex, ValidationError):
+        errs = ex.errors()
+        loc = ".".join(str(p) for p in errs[0]["loc"]) if errs else ""
+        return ParameterExecutionError(
+            error=str(ex), type=type(ex).__name__, parameter=loc or "in-content"
+        )
+    return ExecutionError(
+        error=str(ex),
+        type=type(ex).__name__,
+        traceback="".join(traceback.format_exception(ex)),
+    )

@@ -101,7 +101,7 @@ def test_execution_error_model():
     assert error.error == "Something went wrong"
     assert error.type == "ValueError"
     assert error.traceback is None
-    assert error.jschema == "urn:ivcap:schema.service.error.1"
+    assert error.schema_ == "urn:ivcap:schema.service.error.1"
 
 
 def test_execution_error_with_traceback():
@@ -308,3 +308,52 @@ def test_create_job_recursive_echo():
     assert call_count == 3
     assert mock_ivcap.get_service.call_count == 3
     mock_ivcap.get_service.assert_called_with(SELF_SERVICE_ID)
+
+
+def test_error_from_exception_input_error_vs_internal():
+    from ivcap_service import InputError, error_from_exception
+    from ivcap_service.types import ParameterExecutionError
+
+    plain = error_from_exception(InputError("bad"))
+    assert type(plain).__name__ == "ExecutionError"
+    assert (plain.type, plain.error, plain.traceback) == ("InputError", "bad", None)
+
+    named = error_from_exception(InputError("bad", parameter="p"))
+    assert isinstance(named, ParameterExecutionError) and named.parameter == "p"
+    assert named.traceback is None
+
+    try:
+        raise RuntimeError("boom")
+    except RuntimeError as ex:
+        internal = error_from_exception(ex)
+    assert internal.type == "RuntimeError"
+    assert "RuntimeError: boom" in (internal.traceback or "")
+
+
+def test_error_category_serialisation_and_defaults():
+    import json
+
+    from pydantic import BaseModel, ValidationError
+
+    from ivcap_service import ErrorCategory, ExecutionError, error_from_exception
+
+    e = ExecutionError(error="x", type="T")
+    assert e.category == ErrorCategory.EXECUTION_FAILED
+    assert json.loads(e.model_dump_json())["category"] == "execution_failed"
+
+    # payloads written before `category` existed still parse
+    old = ExecutionError.model_validate(
+        {"$schema": "urn:ivcap:schema.service.error.1", "error": "a", "type": "b"}
+    )
+    assert old.category == ErrorCategory.EXECUTION_FAILED
+
+    class M(BaseModel):
+        n: int
+
+    try:
+        M(n="x")  # type: ignore[arg-type]
+    except ValidationError as ex:
+        v = error_from_exception(ex)
+    assert v.category == ErrorCategory.INVALID_REQUEST
+    assert v.traceback is None
+    assert getattr(v, "parameter") == "n"

@@ -37,6 +37,15 @@ from .ivcap import (
     set_sidecar_delivery_disabled,
     verify_result,
 )
+from .job_file import (
+    EXIT_EXECUTION_ERROR,
+    EXIT_INPUT_ERROR,
+    EXIT_OK,
+    JobFileError,
+    JobFileOptions,
+    add_job_file_arguments,
+    run_job_file,
+)
 from .logger import getLogger, logging_init, service_log_config, set_service_log_config
 from .openobserve import init_openobserve_from_env, load_openobserve_config_from_env
 from .secret import get_secret
@@ -55,6 +64,8 @@ from .tool_definition import (
     print_tool_definition,
 )
 from .types import (
+    ErrorCategory,
+    error_from_exception,
     DEFAULT_LLM_MODEL,
     BinaryResult,
     ExecutionError,
@@ -66,6 +77,13 @@ from .utils import get_function_return_type, get_input_type
 from .version import __version__, get_version
 
 __all__ = [
+    "EXIT_EXECUTION_ERROR",
+    "EXIT_INPUT_ERROR",
+    "EXIT_OK",
+    "JobFileError",
+    "JobFileOptions",
+    "add_job_file_arguments",
+    "run_job_file",
     "ASPECT_RESOLVER_CONTEXT_KEY",
     "ASPECT_URN",
     "AspectUrn",
@@ -81,6 +99,8 @@ __all__ = [
     "EventFactoryF",
     "EventReporter",
     "ExecutionError",
+    "ErrorCategory",
+    "error_from_exception",
     "GenericErrorEvent",
     "GenericEvent",
     "IMAGE_PLACEHOLDER",

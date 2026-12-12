@@ -68,7 +68,6 @@ def set_result_callback(cbk: OnResultF):
 def verify_result(result: Any, job_id: str, logger) -> IvcapResult | ExecutionError:
     if not result:
         return ExecutionError(
-            jschema="urn:ivcap:schema.service.error.1",
             error="service did not return a result",
             type="no-result-error",
             traceback=None,
@@ -86,7 +85,6 @@ def verify_result(result: Any, job_id: str, logger) -> IvcapResult | ExecutionEr
             msg = f"{job_id}: cannot json serialise pydantic isntance - {str(ex)}"
             logger.warning(msg)
             return ExecutionError(
-                jschema="urn:ivcap:schema.service.error.1",
                 error=msg,
                 type=type(ex).__name__,
                 traceback=traceback.format_exc(),
@@ -116,7 +114,6 @@ def verify_result(result: Any, job_id: str, logger) -> IvcapResult | ExecutionEr
         msg = f"{job_id}: cannot json serialise result - {str(ex)}"
         logger.warning(msg)
         result = ExecutionError(
-            jschema="urn:ivcap:schema.service.error.1",
             error=msg,
             type=type(ex).__name__,
             traceback=None,
@@ -151,7 +148,6 @@ def push_result(
         msg = f"{job_id}: expected 'IvcapResult' or 'ExecutionError' but got {type(result)}"
         logger.warning(msg)
         result = ExecutionError(
-            jschema="urn:ivcap:schema.service.error.1",
             error=msg,
             type="InternalError",
         )
@@ -165,7 +161,6 @@ def push_result(
             # this should never happen
             logger.error(f"{job_id}: expected 'ExecutionError' but got {type(result)}")
             result = ExecutionError(
-                jschema="urn:ivcap:schema.service.error.1",
                 error="please report unexpected internal error - expected 'ExecutionError' but got {type(result)}",
                 type="internal_error",
             )
