@@ -16,6 +16,14 @@ from .aspect_ref import (
     resolve_json_pointer,
     with_aspect_refs,
 )
+from .cache import (
+    CacheBackend,
+    CacheIgnore,
+    DiskCacheBackend,
+    InMemoryCacheBackend,
+    UncacheableRequest,
+    ivcap_cache,
+)
 from .context import otel_instrument, set_context
 from .events import (
     BaseEvent,
@@ -64,19 +72,25 @@ from .tool_definition import (
     print_tool_definition,
 )
 from .types import (
-    ErrorCategory,
-    error_from_exception,
     DEFAULT_LLM_MODEL,
     BinaryResult,
+    ErrorCategory,
     ExecutionError,
     IvcapResult,
     JobContext,
+    error_from_exception,
     with_schema,
 )
 from .utils import get_function_return_type, get_input_type
 from .version import __version__, get_version
 
 __all__ = [
+    "CacheBackend",
+    "CacheIgnore",
+    "DiskCacheBackend",
+    "InMemoryCacheBackend",
+    "UncacheableRequest",
+    "ivcap_cache",
     "EXIT_EXECUTION_ERROR",
     "EXIT_INPUT_ERROR",
     "EXIT_OK",

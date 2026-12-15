@@ -60,6 +60,7 @@ plugins:
           - getting-started/first-service.md
         Guides:
           - guides/job-processing.md
+          - guides/result-caching.md
           - guides/artifacts.md
           - guides/service-composition.md
           - guides/aspect-references.md
@@ -119,6 +120,7 @@ nav:
   - Guides:
     - Overview: guides/overview.md
     - Job Processing: guides/job-processing.md
+    - Result Caching: guides/result-caching.md
     - Working with Artifacts: guides/artifacts.md
     - Service Composition: guides/service-composition.md
     - Aspect References: guides/aspect-references.md

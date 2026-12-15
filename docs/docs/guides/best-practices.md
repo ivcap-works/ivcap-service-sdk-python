@@ -97,6 +97,13 @@ def test_service_with_local_file():
 
 ### Caching
 
+Use opt-in [`ivcap_cache`](result-caching.md) when the request and computation
+version fully determine a worker's result. The guide covers cache keys,
+in-flight events, memory and disk backends, and security considerations.
+
+To cache only an expensive reusable model (rather than the whole result), use
+`lru_cache` as below:
+
 ```python
 from functools import lru_cache
 
