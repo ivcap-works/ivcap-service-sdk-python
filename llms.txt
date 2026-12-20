@@ -19,6 +19,7 @@ logs and metrics to OpenObserve and OpenTelemetry.
 ## Guides
 
 - [Job Processing](https://ivcap-works.github.io/ivcap-service-sdk-python/guides/job-processing/index.md)
+- [Result Caching](https://ivcap-works.github.io/ivcap-service-sdk-python/guides/result-caching/index.md)
 - [Working with Artifacts](https://ivcap-works.github.io/ivcap-service-sdk-python/guides/artifacts/index.md)
 - [Service Composition](https://ivcap-works.github.io/ivcap-service-sdk-python/guides/service-composition/index.md)
 - [Aspect References](https://ivcap-works.github.io/ivcap-service-sdk-python/guides/aspect-references/index.md)
