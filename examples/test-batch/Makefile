@@ -153,3 +153,7 @@ docker-build-published:
 	docker build -f Dockerfile -t test-batch:published \
 		--build-arg VERSION=${VERSION} \
 		.
+
+docker-publish-internal: docker-build-published
+	docker tag test-batch:published docker-registry.it.csiro.au/science-digital/test-batch:latest
+	docker push docker-registry.it.csiro.au/science-digital/test-batch:latest

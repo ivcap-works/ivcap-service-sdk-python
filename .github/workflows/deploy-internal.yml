@@ -1,0 +1,17 @@
+name: Deploy example service on internal cluster
+
+on:
+  push:
+    branches:
+      - main # change to your branch name
+  # workflow_dispatch:      # optional: adds a manual "Run workflow" button
+
+jobs:
+  build:
+    runs-on: [self-hosted, piplup-ev]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Who am I
+        run: whoami
+      - name: Run make target
+        run: make -C examples/test-batch docker-publish-internal
