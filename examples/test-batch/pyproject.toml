@@ -5,9 +5,11 @@ description = "A batch tool primarily used for load testing."
 authors = [
     {name = "Max Ott",email = "max.ott@data61.csiro.au"}
 ]
-# authors = ["Max Ott <max.ott@data61.csiro.au>"]
-# readme = "README.md"
-package-mode = false
+requires-python = ">=3.11,<4.0"
+dynamic = ["dependencies"]
+
+[tool.poetry]
+packages = [{include = "batch_service.py"}]
 
 [tool.poetry.dependencies]
 python = ">=3.11,<4.0"
