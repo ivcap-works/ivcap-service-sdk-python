@@ -9,5 +9,6 @@ jobs:
     uses: ivcap-works/ivcap-builder-support/.github/workflows/poetry-build.yml@main
     with:
       working-directory: "examples/test-batch"
+      project-id: "89ecc32b-486c-4ea0-addb-b52f36c581b2"
       # poetry-version: "2.5.3" # optional; default 2.5.3
       # ivcap-plugin-version: "0.6.3" # optional; empty = latest
