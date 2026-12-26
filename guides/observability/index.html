@@ -1990,8 +1990,8 @@ respective signal:</p>
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;Error occurred&quot;</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="tracing">Tracing<a class="headerlink" href="#tracing" title="Permanent link">&para;</a></h3>
-<p>Job and step spans are created automatically (tagged with <code>ivcap.job_id</code> and
-<code>ivcap.service_id</code>, sourced from the <code>IVCAP_SERVICE_ID</code> env var). Outbound
+<p>Job and step spans are created automatically (tagged with UUID-only <code>ivcap.job_id</code>
+and <code>ivcap.service_id</code>; the service ID comes from <code>IVCAP_SERVICE_ID</code>). Outbound
 <code>requests</code>/<code>httpx</code> calls are automatically instrumented as soon as an OTLP
 endpoint is configured (see above) - no extra flag is needed:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OTEL_EXPORTER_OTLP_ENDPOINT</span><span class="o">=</span><span class="s2">&quot;http://otel-collector:4318&quot;</span>
