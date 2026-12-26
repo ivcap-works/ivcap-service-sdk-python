@@ -8,6 +8,38 @@ import pytest
 from ivcap_service.openobserve import load_openobserve_config_from_env
 
 
+def test_service_resource_uses_uuid_only(monkeypatch: pytest.MonkeyPatch):
+    from ivcap_service import openobserve
+
+    monkeypatch.setenv("OTEL_EXPORTER_OTLP_ENDPOINT", "http://collector:4318")
+    captured = []
+    monkeypatch.setattr(
+        openobserve,
+        "_init_logs",
+        lambda cfg, resource, logger: captured.append(resource),
+    )
+    monkeypatch.setattr(
+        openobserve,
+        "_init_metrics",
+        lambda cfg, resource, logger: captured.append(resource),
+    )
+    monkeypatch.setattr(
+        openobserve,
+        "_init_traces",
+        lambda cfg, resource, logger: captured.append(resource),
+    )
+    service_uuid = "3678e5f1-8fb7-5ad6-b65b-8bd8c23c0948"
+
+    openobserve.init_openobserve_from_env(
+        service_id=f"urn:ivcap:service:{service_uuid}"
+    )
+
+    assert captured
+    assert all(
+        resource.attributes["ivcap.service_id"] == service_uuid for resource in captured
+    )
+
+
 def test_openobserve_disabled_without_env(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.delenv("OPENOBSERVE_URL", raising=False)
     monkeypatch.delenv("OPENOBSERVE_OTLP_ENDPOINT", raising=False)
@@ -200,7 +232,9 @@ def test_signal_specific_otel_headers_are_applied_per_signal(
     signal-specific var overrides the generic one."""
 
     monkeypatch.delenv("OPENOBSERVE_ENABLED", raising=False)
-    monkeypatch.setenv("OTEL_EXPORTER_OTLP_ENDPOINT", "http://openobserve.local/api/default")
+    monkeypatch.setenv(
+        "OTEL_EXPORTER_OTLP_ENDPOINT", "http://openobserve.local/api/default"
+    )
     monkeypatch.setenv("OTEL_EXPORTER_OTLP_HEADERS", "common=1")
     monkeypatch.setenv("OTEL_EXPORTER_OTLP_TRACES_HEADERS", "stream-name=default")
     monkeypatch.setenv("OTEL_EXPORTER_OTLP_LOGS_HEADERS", "stream-name=default")

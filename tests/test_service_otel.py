@@ -58,14 +58,22 @@ def test_job_span_tags_job_id_and_service_id(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setitem(
         __import__("sys").modules,
         "opentelemetry",
-        type("otel", (), {"trace": type("trace", (), {"get_tracer": lambda name: tracer})})(),
+        type(
+            "otel",
+            (),
+            {"trace": type("trace", (), {"get_tracer": lambda name: tracer})},
+        )(),
     )
 
-    with service._job_span("job-123", "urn:ivcap:service:abc") as s:
+    job_uuid = "eb22f1f3-b208-4fc3-984e-95c88bf30a8a"
+    service_uuid = "3678e5f1-8fb7-5ad6-b65b-8bd8c23c0948"
+    with service._job_span(
+        f"urn:ivcap:job:{job_uuid}", f"urn:ivcap:service:{service_uuid}"
+    ) as s:
         assert s is span
 
-    assert span.attributes["ivcap.job_id"] == "job-123"
-    assert span.attributes["ivcap.service_id"] == "urn:ivcap:service:abc"
+    assert span.attributes["ivcap.job_id"] == job_uuid
+    assert span.attributes["ivcap.service_id"] == service_uuid
 
 
 def test_job_span_without_service_id(monkeypatch: pytest.MonkeyPatch):
@@ -79,13 +87,18 @@ def test_job_span_without_service_id(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setitem(
         __import__("sys").modules,
         "opentelemetry",
-        type("otel", (), {"trace": type("trace", (), {"get_tracer": lambda name: tracer})})(),
+        type(
+            "otel",
+            (),
+            {"trace": type("trace", (), {"get_tracer": lambda name: tracer})},
+        )(),
     )
 
-    with service._job_span("job-123") as s:
+    job_uuid = "eb22f1f3-b208-4fc3-984e-95c88bf30a8a"
+    with service._job_span(job_uuid) as s:
         assert s is span
 
-    assert span.attributes["ivcap.job_id"] == "job-123"
+    assert span.attributes["ivcap.job_id"] == job_uuid
     assert "ivcap.service_id" not in span.attributes
 
 

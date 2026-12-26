@@ -1,5 +1,6 @@
 SERVICE_TITLE=Batch service to test various platform aspects
 SERVICE_NAME=test-batch
+VERSION := "$(shell git describe --abbrev=0 --tags 2>/dev/null)|$(shell git rev-parse --short HEAD)|$(shell date -Iseconds)"
 
 IVCAP_SERVICE_FILE=service.json
 
@@ -127,20 +128,18 @@ docker-run-local-with-otel: docker-build-local
 		${DOCKER_TAG_LOCAL_SRC} --test-file /app/tests/load_1.json --with-telemetry --without-sidecar
 
 # Build the image from the current local source (see docker-build-local) and
-# publish it to IVCAP under the 'latest' tag. The version recorded in the image
-# is the current git tag/commit (plus '-dirty' if there are uncommitted
-# changes), so the tag stays fixed while the build metadata shows the source.
-PUBLISH_LOCAL_VERSION=$(shell git describe --tags --always --dirty)
+# publish it to IVCAP under the 'latest' tag. The image version records the
+# current git tag, commit, and build timestamp.
 PUBLISH_LOCAL_TAG=test_batch_amd64:latest
 publish-local:
-	$(MAKE) VERSION=${PUBLISH_LOCAL_VERSION} docker-build-local
+	$(MAKE) VERSION='${VERSION}' docker-build-local
 	docker tag ${DOCKER_TAG_LOCAL_SRC} ${PUBLISH_LOCAL_TAG}
-	@echo "INFO: Publishing docker image '${PUBLISH_LOCAL_TAG}' (version ${PUBLISH_LOCAL_VERSION}) to IVCAP"
+	@echo "INFO: Publishing docker image '${PUBLISH_LOCAL_TAG}' (version ${VERSION}) to IVCAP"
 	ivcap package push --force --local ${PUBLISH_LOCAL_TAG}
 	@echo "INFO: Registering service '${SERVICE_ID}' using the published image"
 	$(eval pushed_image:=$(shell ivcap package list ${PUBLISH_LOCAL_TAG} | tr -s ' \t' '\n' | grep -E '/${PUBLISH_LOCAL_TAG}$$' | head -n 1))
 	@if [ -z "${pushed_image}" ]; then echo "ERROR: No uploaded docker image '${PUBLISH_LOCAL_TAG}' found"; exit 1; fi
-	env VERSION=${PUBLISH_LOCAL_VERSION} DOCKER_IMG="${pushed_image}" \
+	env VERSION=${VERSION} DOCKER_IMG="${pushed_image}" \
 		PYTHONPATH=${PROJECT_DIR}/../.. \
 		IVCAP_BASE_URL="http://ivcap.local" \
 		poetry run python ${PROJECT_DIR}/batch_service.py --print-service-description \
@@ -154,6 +153,12 @@ docker-build-published:
 		--build-arg VERSION=${VERSION} \
 		.
 
-docker-publish-internal: docker-build-published
-	docker tag test-batch:published docker-registry.it.csiro.au/science-digital/test-batch:latest
-	docker push docker-registry.it.csiro.au/science-digital/test-batch:latest
+docker-publish-internal:
+	docker buildx build -t test-batch-amd64:published \
+		--platform linux/amd64 \
+		--build-arg VERSION=${VERSION} \
+		--build-arg BUILD_PLATFORM=linux/amd64 \
+		-f Dockerfile \
+		.
+	docker tag test-batch-amd64:published docker-registry.it.csiro.au/science-digital/ivcap/45a06508-5c3a-4678-8e6d-e6399bf27538/test_batch_amd64:latest
+	docker push docker-registry.it.csiro.au/science-digital/ivcap/45a06508-5c3a-4678-8e6d-e6399bf27538/test_batch_amd64:latest

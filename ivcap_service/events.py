@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 
 from .exceptions import InputError
 from .logger import getLogger
+from .otel_ids import otel_uuid
 
 
 class BaseEvent(BaseModel):
@@ -177,11 +178,13 @@ class EventContext:
             )
             self._otel_span = self._otel_span_cm.__enter__()
             try:
-                self._otel_span.set_attribute("ivcap.job_id", reporter.job_id)
+                if job_uuid := otel_uuid(reporter.job_id, "job"):
+                    self._otel_span.set_attribute("ivcap.job_id", job_uuid)
                 self._otel_span.set_attribute("ivcap.event_name", event_name)
                 service_id = os.getenv("IVCAP_SERVICE_ID")
                 if service_id:
-                    self._otel_span.set_attribute("ivcap.service_id", service_id)
+                    if service_uuid := otel_uuid(service_id, "service"):
+                        self._otel_span.set_attribute("ivcap.service_id", service_uuid)
                 # Extra caller-supplied kwargs (e.g. from `report.step(..., foo=1)`)
                 # are set as `ivcap.event.<key>` attributes, best-effort. Values
                 # that OTel can't represent (dicts, None, mixed-type lists, ...)

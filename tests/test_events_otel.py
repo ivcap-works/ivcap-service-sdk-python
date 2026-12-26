@@ -66,12 +66,13 @@ def test_event_context_creates_child_span(monkeypatch: pytest.MonkeyPatch):
         type("otel", (), {"trace": type("trace", (), {"get_tracer": _get_tracer})})(),
     )
 
-    r = events.EventReporter("job-123", None)
+    job_uuid = "eb22f1f3-b208-4fc3-984e-95c88bf30a8a"
+    r = events.EventReporter(f"urn:ivcap:job:{job_uuid}", None)
     with r.step("my-step") as _ctxt:
         pass
 
     assert tracer.last_name == "ivcap.event:my-step"
-    assert span.attributes["ivcap.job_id"] == "job-123"
+    assert span.attributes["ivcap.job_id"] == job_uuid
     assert span.attributes["ivcap.event_name"] == "my-step"
 
 
@@ -93,13 +94,14 @@ def test_event_context_tags_service_id(monkeypatch: pytest.MonkeyPatch):
         "opentelemetry",
         type("otel", (), {"trace": type("trace", (), {"get_tracer": _get_tracer})})(),
     )
-    monkeypatch.setenv("IVCAP_SERVICE_ID", "urn:ivcap:service:abc")
+    service_uuid = "3678e5f1-8fb7-5ad6-b65b-8bd8c23c0948"
+    monkeypatch.setenv("IVCAP_SERVICE_ID", f"urn:ivcap:service:{service_uuid}")
 
     r = events.EventReporter("job-123", None)
     with r.step("my-step") as _ctxt:
         pass
 
-    assert span.attributes["ivcap.service_id"] == "urn:ivcap:service:abc"
+    assert span.attributes["ivcap.service_id"] == service_uuid
 
 
 def test_step_kwargs_are_set_as_span_attributes(monkeypatch: pytest.MonkeyPatch):
@@ -133,7 +135,9 @@ def test_step_kwargs_are_set_as_span_attributes(monkeypatch: pytest.MonkeyPatch)
 
     assert span.attributes["ivcap.event.duration_seconds"] == 2
     assert span.attributes["ivcap.event.target_cpu_percent"] == 60
-    assert span.attributes["ivcap.event.message"] == "Consuming CPU for 2 seconds at 60%"
+    assert (
+        span.attributes["ivcap.event.message"] == "Consuming CPU for 2 seconds at 60%"
+    )
 
 
 def test_finished_kwargs_are_set_as_span_attributes(monkeypatch: pytest.MonkeyPatch):

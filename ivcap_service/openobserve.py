@@ -82,6 +82,8 @@ from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import quote, urlparse
 
+from .otel_ids import otel_uuid
+
 
 def _is_truthy(v: str | None, *, default: bool = False) -> bool:
     if v is None:
@@ -594,12 +596,9 @@ def init_openobserve_from_env(
         resource_attrs[ResourceAttributes.SERVICE_NAME] = cfg.service_name
     if cfg.service_version:
         resource_attrs[ResourceAttributes.SERVICE_VERSION] = cfg.service_version
-    if service_id:
-        # The IVCAP service URN (constant across all jobs run by this service
-        # instance). Not a standard semconv attribute, so we use an `ivcap.*`
-        # namespaced key, consistent with the span attributes set elsewhere
-        # (see `service.py::_job_span` and `events.py::EventContext`).
-        resource_attrs["ivcap.service_id"] = service_id
+    if service_id and (service_uuid := otel_uuid(service_id, "service")):
+        # Keep the resource attribute consistent with the job/step spans.
+        resource_attrs["ivcap.service_id"] = service_uuid
     resource = Resource.create(resource_attrs)
 
     if cfg.enable_logs:

@@ -5,7 +5,6 @@
 #
 
 import argparse
-import json
 import os
 import sys
 import time
@@ -33,6 +32,7 @@ from .ivcap import (
 from .job_file import JobFileOptions, add_job_file_arguments, run_job_file
 from .logger import getLogger
 from .openobserve import init_openobserve_from_env, maybe_create_runtime_metrics
+from .otel_ids import otel_uuid
 from .tool_definition import print_tool_definition  # Import the requests library
 from .types import ExecutionError, error_from_exception
 from .utils import get_function_return_type, get_input_type
@@ -71,9 +71,11 @@ def _job_span(job_id: str, service_id: str | None = None):
     # "generator didn't stop after throw()").
     with span_cm as span:
         try:
-            span.set_attribute("ivcap.job_id", job_id)
+            if job_uuid := otel_uuid(job_id, "job"):
+                span.set_attribute("ivcap.job_id", job_uuid)
             if service_id:
-                span.set_attribute("ivcap.service_id", service_id)
+                if service_uuid := otel_uuid(service_id, "service"):
+                    span.set_attribute("ivcap.service_id", service_uuid)
         except Exception:
             pass
         yield span
