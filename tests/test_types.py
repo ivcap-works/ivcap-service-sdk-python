@@ -357,3 +357,5 @@ def test_error_category_serialisation_and_defaults():
     assert v.category == ErrorCategory.INVALID_REQUEST
     assert v.traceback is None
     assert getattr(v, "parameter") == "n"
+    assert v.error == "n: Input should be a valid integer, unable to parse string as an integer"
+    assert "input_value" not in v.model_dump_json()

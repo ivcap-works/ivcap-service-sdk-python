@@ -16,7 +16,7 @@ from typing import Any
 
 import httpx
 import requests
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .aspect_ref import ASPECT_RESOLVER_CONTEXT_KEY, make_aspect_resolver
 from .context import JobContext, otel_instrument, set_context
@@ -192,6 +192,7 @@ def wait_for_work(svc_ctxt: ServiceContext):
                     except Exception as e:
                         # Convert unexpected exceptions into an ExecutionError,
                         # but also record them on the span.
+                        logger.warning("job %s failed - %s", job_id, e, exc_info=True)
                         try:
                             if span is not None:
                                 span.record_exception(e)
@@ -287,9 +288,14 @@ def do_job(job: Any, svc_ctxt: ServiceContext, job_authorization: str | None = N
     # 'aspect_refs=False' - or 'with_aspect_refs') through the job's IVCAP
     # client, which is only created if a reference is found.
     resolver = make_aspect_resolver(lambda: job_context.ivcap)
-    mreq = svc_ctxt.input_model.model_validate(
-        jc, context={ASPECT_RESOLVER_CONTEXT_KEY: resolver}
-    )
+    try:
+        mreq = svc_ctxt.input_model.model_validate(
+            jc, context={ASPECT_RESOLVER_CONTEXT_KEY: resolver}
+        )
+    except ValidationError as ex:
+        error = error_from_exception(ex)
+        logger.info("%s: invalid request - %s", job_id, error.error)
+        return error
     logger.info(f"{job_id}: calling worker with - {mreq}")
     try:
         f = svc_ctxt.worker_fn

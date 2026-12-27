@@ -9,7 +9,7 @@ import logging
 import pytest
 from pydantic import BaseModel
 
-from ivcap_service import ExecutionError, InputError
+from ivcap_service import ErrorCategory, ExecutionError, InputError
 from ivcap_service.service import create_service_context, do_job
 
 
@@ -110,6 +110,58 @@ def test_get_service_id_reads_env(monkeypatch: pytest.MonkeyPatch):
 
     monkeypatch.setenv("IVCAP_SERVICE_ID", "urn:ivcap:service:xyz")
     assert _get_service_id() == "urn:ivcap:service:xyz"
+
+
+def test_wait_for_work_reports_request_validation_error(monkeypatch, caplog):
+    from ivcap_service import service
+
+    class Request(BaseModel):
+        dataset_urn: str
+
+        model_config = {"extra": "forbid"}
+
+    def worker(req: Request) -> Request:
+        pytest.fail("invalid requests must not reach the worker")
+
+    ctxt = create_service_context(worker, logging.getLogger(__name__))
+    job = {
+        "id": "urn:ivcap:job:test",
+        "in-content-type": "application/json",
+        "in-content": {"accession_urn": "urn:ivcap:artifact:example"},
+    }
+    monkeypatch.setattr(service, "get_ivcap_url", lambda: "http://ivcap.local")
+    monkeypatch.setattr(service, "maybe_create_runtime_metrics", lambda: None)
+    jobs = iter([job, {"$schema": "urn:ivcap:schema.service.batch.done.1"}])
+    monkeypatch.setattr(
+        service,
+        "fetch_job",
+        lambda url, logger: (type("Reply", (), {"json": lambda self: next(jobs)})(), None),
+    )
+    results = []
+
+    def push_result(result, job_id, authorization):
+        results.append(result)
+
+    monkeypatch.setattr(service, "push_result", push_result)
+    with caplog.at_level(logging.INFO, logger=ctxt.logger.name):
+        with pytest.raises(SystemExit) as done:
+            service.wait_for_work(ctxt)
+    assert done.value.code == 0
+
+    assert len(results) == 1
+    assert isinstance(results[0], ExecutionError)
+    assert results[0].type == "ValidationError"
+    assert results[0].category == ErrorCategory.INVALID_REQUEST
+    assert results[0].traceback is None
+    assert results[0].error == (
+        "dataset_urn: Field required; accession_urn: Extra inputs are not permitted"
+    )
+    assert getattr(results[0], "parameter") == "dataset_urn"
+    failures = [r for r in caplog.records if "urn:ivcap:job:test: invalid request" in r.getMessage()]
+    assert len(failures) == 1
+    assert failures[0].levelno == logging.INFO
+    assert failures[0].exc_info is None
+    assert "urn:ivcap:artifact:example" not in failures[0].getMessage()
 
 
 @pytest.mark.parametrize(

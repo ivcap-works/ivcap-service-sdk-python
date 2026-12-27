@@ -245,7 +245,12 @@ def error_from_exception(ex: BaseException) -> ExecutionError:
         errs = ex.errors()
         loc = ".".join(str(p) for p in errs[0]["loc"]) if errs else ""
         return ParameterExecutionError(
-            error=str(ex), type=type(ex).__name__, parameter=loc or "in-content"
+            error="; ".join(
+                f"{'.'.join(str(p) for p in err['loc']) or 'in-content'}: {err['msg']}"
+                for err in errs
+            ),
+            type=type(ex).__name__,
+            parameter=loc or "in-content",
         )
     return ExecutionError(
         error=str(ex),
