@@ -1693,6 +1693,23 @@ wrapt = ">=1.0.0,<3.0.0"
 instruments = ["httpx (>=0.18.0)"]
 
 [[package]]
+name = "opentelemetry-instrumentation-logging"
+version = "0.63b1"
+description = "OpenTelemetry Logging instrumentation"
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+files = [
+    {file = "opentelemetry_instrumentation_logging-0.63b1-py3-none-any.whl", hash = "sha256:6b3aac8d18bc897468814d5ce4ed00f9d43588c583b4ba2288267e191b96d944"},
+    {file = "opentelemetry_instrumentation_logging-0.63b1.tar.gz", hash = "sha256:aa57d1bcb8931186b5dde565e9c17c572cf02412572d962da5b1a17ee5637d2c"},
+]
+
+[package.dependencies]
+opentelemetry-api = ">=1.12,<2.0"
+opentelemetry-instrumentation = "0.63b1"
+opentelemetry-semantic-conventions = "0.63b1"
+
+[[package]]
 name = "opentelemetry-instrumentation-requests"
 version = "0.63b1"
 description = "OpenTelemetry requests instrumentation"
@@ -3113,4 +3130,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4.0"
-content-hash = "695d40a802d5e8dc7649a9d1d79fc16dc2a4261f942f5edb0982e58c1a663235"
+content-hash = "9810fc937c5490ebd5c5970220582237c39a8ae7a9d4e6c277ec654c416303f2"

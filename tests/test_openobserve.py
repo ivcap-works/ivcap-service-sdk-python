@@ -3,9 +3,38 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file. See the AUTHORS file for names of contributors.
 #
+import logging
+
 import pytest
 
 from ivcap_service.openobserve import load_openobserve_config_from_env
+
+
+def test_openobserve_log_handler_initializes(monkeypatch: pytest.MonkeyPatch):
+    """Log initialization works with the handler from instrumentation-logging."""
+    from ivcap_service import openobserve
+
+    monkeypatch.setenv("OTEL_EXPORTER_OTLP_ENDPOINT", "http://collector:4318")
+    monkeypatch.setenv("OTEL_EXPORTER_OTLP_LOGS_HEADERS", "stream-name=default")
+    cfg = load_openobserve_config_from_env(service_name="svc")
+    assert cfg is not None
+
+    from opentelemetry.instrumentation.logging.handler import LoggingHandler
+    from opentelemetry.sdk.resources import Resource
+
+    root = logging.getLogger()
+    previous_handlers = root.handlers[:]
+    try:
+        openobserve._init_logs(cfg, Resource.create({}), logging.getLogger(__name__))
+        assert any(
+            isinstance(handler, LoggingHandler)
+            and getattr(handler, "_ivcap_openobserve", False)
+            for handler in root.handlers
+        )
+    finally:
+        for handler in root.handlers:
+            if handler not in previous_handlers:
+                root.removeHandler(handler)
 
 
 def test_service_resource_uses_uuid_only(monkeypatch: pytest.MonkeyPatch):

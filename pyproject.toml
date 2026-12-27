@@ -1,6 +1,6 @@
 [project]
 name = "ivcap_service"
-version = "0.7.14"
+version = "0.7.15"
 description = "SDK library for building services for the IVCAP platform"
 authors = [
     {name = "Max Ott", email = "max.ott@csiro.au"}
@@ -27,6 +27,7 @@ opentelemetry-distro = ">=0.57b0"
 opentelemetry-exporter-otlp = ">=1.36.0"
 opentelemetry-instrumentation-requests = ">=0.57b0"
 opentelemetry-instrumentation-httpx = ">=0.57b0"
+opentelemetry-instrumentation-logging = ">=0.57b0"
 httpx = "^0.28.1"
 pydantic = "^2.11.4"
 ivcap-client = "^0.47.28"
