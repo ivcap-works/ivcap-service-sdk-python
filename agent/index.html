@@ -2194,6 +2194,9 @@ Declare fields that must receive an aspect URN <em>as a value</em> with the
   results to the sidecar (no HTTP calls, no retries, no warnings). Useful
   when running locally/in a container without a reachable
   <code>IVCAP_BASE_URL</code>/sidecar - typically combined with <code>--test-file</code>.
+- <code>--with-sidecar</code> - Require <code>IVCAP_BASE_URL</code> and deliver events/results to the
+  sidecar, even with <code>--request-file</code> or <code>IVCAP_WITHOUT_SIDECAR</code>. Mutually
+  exclusive with <code>--without-sidecar</code>.
 - <code>--with-telemetry</code> - Force-enable OpenTelemetry instrumentation of outbound
   <code>requests</code>/<code>httpx</code> calls, even if no <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> is
   configured yet (logs a warning in that case). Not normally needed:
