@@ -207,6 +207,20 @@ that default:
   `/v1/traces`)
 - **Values**: `true`, `false`
 
+## Nextflow Process Handoff
+
+### IS_NEXTFLOW_PROCESS
+
+- **Value**: `1` enables process handoff in `start_batch_service()`.
+- **Description**: Before parsing service flags, replace the service process
+  with the command given in its arguments (for example,
+  `/bin/bash -ue -c 'bash /workspace/.../.command.run 2>&1 | tee /workspace/.../.command.log'`).
+  The command's exit status becomes the container's exit status. The SDK
+  removes `IS_NEXTFLOW_PROCESS` from the child environment so a subsequent
+  invocation of the service within the Nextflow script starts normally.
+  The command must be present as arguments; the SDK does not inspect or parse
+  `.command.run` itself.
+
 ## Sidecar Communication
 
 ### IVCAP_BASE_URL

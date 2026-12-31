@@ -664,6 +664,9 @@ Common environment variables used by the SDK:
 
 - `VERSION` - Service version (used if not provided to Service constructor)
 - `IVCAP_BASE_URL` - IVCAP platform URL (for job fetching and result reporting)
+- `IS_NEXTFLOW_PROCESS` - when exactly `1`, `start_batch_service()` execs the
+  command supplied in its CLI arguments before parsing service flags; the
+  marker is removed from the child environment so callbacks run normally
 - `IVCAP_WITHOUT_SIDECAR` - set to `1`, `true`, `yes`, `y` or `on` to behave like `--without-sidecar`
 - `OPENOBSERVE_URL` - OpenObserve endpoint for log/metric export
 - `OPENOBSERVE_ORG` - OpenObserve organization
