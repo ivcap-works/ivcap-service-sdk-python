@@ -19,6 +19,7 @@ import requests
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .aspect_ref import ASPECT_RESOLVER_CONTEXT_KEY, make_aspect_resolver
+from .cli import ServiceArgumentParser, add_common_arguments, resolve_common_options
 from .context import JobContext, otel_instrument, set_context
 from .events import create_event_reporter, set_event_reporter_factory
 from .exceptions import InputError
@@ -26,10 +27,9 @@ from .ivcap import (
     SidecarReporter,
     get_ivcap_url,
     push_result,
-    set_sidecar_delivery_disabled,
     verify_result,
 )
-from .job_file import JobFileOptions, add_job_file_arguments, run_job_file
+from .job_file import run_job_file
 from .logger import getLogger
 from .openobserve import init_openobserve_from_env, maybe_create_runtime_metrics
 from .otel_ids import otel_uuid
@@ -348,28 +348,11 @@ def start_batch_service(
     """
     logger = getLogger("server")
 
-    parser = argparse.ArgumentParser(description=service_description.name)
-    telemetry_group = parser.add_mutually_exclusive_group()
-    telemetry_group.add_argument(
-        "--with-telemetry",
-        action="store_true",
-        help=(
-            "Force-enable OpenTelemetry instrumentation of outbound "
-            "requests/httpx calls. Not usually needed: instrumentation is "
-            "already auto-enabled whenever OTEL_EXPORTER_OTLP_ENDPOINT is "
-            "configured. Use this to enable it even if no endpoint is set "
-            "yet (e.g. testing), or as a warning if none is configured."
-        ),
+    parser = ServiceArgumentParser(
+        service_name=service_description.name,
+        service_version=service_description.version,
     )
-    telemetry_group.add_argument(
-        "--without-telemetry",
-        action="store_true",
-        help=(
-            "Force-disable OpenTelemetry instrumentation of outbound "
-            "requests/httpx calls, even if OTEL_EXPORTER_OTLP_ENDPOINT is "
-            "configured (logs/metrics export via OpenObserve is unaffected)."
-        ),
-    )
+    add_common_arguments(parser)
     parser.add_argument(
         "--print-service-description",
         action="store_true",
@@ -379,27 +362,6 @@ def start_batch_service(
         "--print-tool-description",
         action="store_true",
         help="Print tool description to stdout",
-    )
-    add_job_file_arguments(parser)
-    sidecar_group = parser.add_mutually_exclusive_group()
-    sidecar_group.add_argument(
-        "--without-sidecar",
-        action="store_true",
-        help=(
-            "Silently drop any attempt to deliver events or results to the "
-            "sidecar (no HTTP calls, no retries, no warnings). Useful for "
-            "local testing (typically together with --test-file) without a "
-            "reachable IVCAP_BASE_URL/sidecar. Can also be set via the "
-            "IVCAP_WITHOUT_SIDECAR environment variable."
-        ),
-    )
-    sidecar_group.add_argument(
-        "--with-sidecar",
-        action="store_true",
-        help=(
-            "Deliver events and results to the sidecar, even with --request-file "
-            "or IVCAP_WITHOUT_SIDECAR set. Requires IVCAP_BASE_URL."
-        ),
     )
 
     if custom_args is not None:
@@ -421,22 +383,9 @@ def start_batch_service(
         f"{service_description.name} - {os.getenv('VERSION')} - v{get_version()}"
     )
 
-    env_without_sidecar = os.getenv("IVCAP_WITHOUT_SIDECAR", "").strip().lower() in (
-        "1",
-        "true",
-        "yes",
-        "y",
-        "on",
-    )
-    job_opts = JobFileOptions.from_args(parser, args)
-    if args.with_sidecar and get_ivcap_url() is None:
-        parser.error("--with-sidecar requires IVCAP_BASE_URL")
-    # Explicit CLI preference takes precedence over the environment and local default.
-    disable_sidecar = not args.with_sidecar and (
-        args.without_sidecar or env_without_sidecar or job_opts.is_plain_request
-    )
-    set_sidecar_delivery_disabled(disable_sidecar)
-    if disable_sidecar:
+    common = resolve_common_options(parser, args, with_telemetry=with_telemetry)
+    job_opts = common.job_file
+    if common.sidecar_disabled:
         logger.info(
             "without-sidecar set - events/results will not be delivered to the sidecar"
         )
@@ -470,9 +419,7 @@ def start_batch_service(
             job_id = job.get("id", "unknown_job_id")
             with _job_span(job_id, _get_service_id()):
                 res = do_job(job, svc_ctxt)
-            if (
-                not job_opts.is_plain_request or args.with_sidecar
-            ) and get_ivcap_url() is not None:
+            if common.deliver_result:
                 result = verify_result(res, job_id, logger)
                 push_result(result, job_id, None)
             return res
@@ -485,12 +432,7 @@ def start_batch_service(
         # explicit CLI flags > the `with_telemetry` kwarg passed to
         # `start_batch_service()` > auto-detect (None, handled by
         # `otel_instrument()` based on whether an OTLP endpoint is set).
-        effective_with_telemetry = with_telemetry
-        if getattr(args, "without_telemetry", False):
-            effective_with_telemetry = False
-        elif getattr(args, "with_telemetry", False):
-            effective_with_telemetry = True
-        otel_instrument(effective_with_telemetry, None, logger)
+        otel_instrument(common.with_telemetry, None, logger)
         wait_for_work(svc_ctxt)
 
 

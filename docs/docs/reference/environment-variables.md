@@ -237,6 +237,13 @@ Explicitly deliver events and results to the sidecar, including with
 `--request-file` or `IVCAP_WITHOUT_SIDECAR` set. Requires `IVCAP_BASE_URL`;
 cannot be combined with `--without-sidecar`.
 
+For runtimes built on this SDK, `ServiceArgumentParser`, `add_common_arguments`
+and `resolve_common_options` provide the shared job-file, telemetry and sidecar
+CLI contract. The runtime must call the shared helpers and use
+`CommonOptions.deliver_result` when publishing a one-shot job result. CLI
+errors from `ServiceArgumentParser` include the service version, the
+`ivcap-service` version and (if supplied) the outer runtime version.
+
 ## Networking / Proxying
 
 The SDK can patch outbound `requests`/`httpx` calls made from inside your

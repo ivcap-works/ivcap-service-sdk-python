@@ -731,6 +731,13 @@ The SDK automatically:
 
 ### Custom Arguments
 
+For a runtime built on this SDK, use `ServiceArgumentParser`,
+`add_common_arguments(parser)` and `resolve_common_options(parser, args)`
+to share job-file, telemetry and sidecar flags with batch services.
+Use `CommonOptions.deliver_result` when deciding whether to push a one-shot
+result. The parser includes service and SDK versions in CLI error output;
+pass `runtime_name` and `runtime_version` to include a wrapper SDK version as well.
+
 Add custom command-line arguments:
 
 ```python

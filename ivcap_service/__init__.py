@@ -24,6 +24,12 @@ from .cache import (
     UncacheableRequest,
     ivcap_cache,
 )
+from .cli import (
+    CommonOptions,
+    ServiceArgumentParser,
+    add_common_arguments,
+    resolve_common_options,
+)
 from .context import otel_instrument, set_context
 from .events import (
     BaseEvent,
@@ -85,6 +91,10 @@ from .utils import get_function_return_type, get_input_type
 from .version import __version__, get_version
 
 __all__ = [
+    "CommonOptions",
+    "ServiceArgumentParser",
+    "add_common_arguments",
+    "resolve_common_options",
     "CacheBackend",
     "CacheIgnore",
     "DiskCacheBackend",
