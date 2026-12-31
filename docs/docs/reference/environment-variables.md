@@ -222,13 +222,20 @@ that default:
   the sidecar (no HTTP calls, no retries, no warnings). Same effect as the
   `--without-sidecar` command-line flag.
 - **Values**: `1`, `true`, `yes`, `y`, `on` (case-insensitive) enable it; any
-  other value, or unset, leaves delivery enabled.
+  other value, or unset, leaves delivery enabled except for `--request-file`
+  (which disables it by default). `--with-sidecar` overrides this variable.
 
 ### Command-line flag: `--without-sidecar`
 
 Silently drops any attempt to deliver events or results to the sidecar (no
 HTTP calls, no retries, no warnings). Useful for local testing (typically
 combined with `--test-file`) without a reachable `IVCAP_BASE_URL`/sidecar.
+
+### Command-line flag: `--with-sidecar`
+
+Explicitly deliver events and results to the sidecar, including with
+`--request-file` or `IVCAP_WITHOUT_SIDECAR` set. Requires `IVCAP_BASE_URL`;
+cannot be combined with `--without-sidecar`.
 
 ## Networking / Proxying
 

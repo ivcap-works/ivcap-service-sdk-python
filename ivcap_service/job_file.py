@@ -75,7 +75,8 @@ def add_job_file_arguments(
         help=(
             "run the service once on a plain request (the JSON for the service's "
             "input model, without the job envelope), or '-' to read it from stdin, "
-            "then exit. Events/results are not sent to a sidecar. Exit code: "
+            "then exit. Events/results are not sent to a sidecar unless "
+            "--with-sidecar is set. Exit code: "
             f"{EXIT_OK} ok, {EXIT_EXECUTION_ERROR} execution error, "
             f"{EXIT_INPUT_ERROR} invalid request; errors are reported as JSON "
             "in the result"
@@ -120,7 +121,7 @@ class JobFileOptions:
 
     @property
     def is_plain_request(self) -> bool:
-        """True for ``--request-file``: a local run that must not touch a sidecar."""
+        """True for ``--request-file``: local by default unless explicitly overridden."""
         return self.request_file is not None
 
 

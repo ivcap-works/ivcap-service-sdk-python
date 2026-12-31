@@ -607,6 +607,9 @@ start_batch_service(
   results to the sidecar (no HTTP calls, no retries, no warnings). Useful
   when running locally/in a container without a reachable
   `IVCAP_BASE_URL`/sidecar - typically combined with `--test-file`.
+- `--with-sidecar` - Require `IVCAP_BASE_URL` and deliver events/results to the
+  sidecar, even with `--request-file` or `IVCAP_WITHOUT_SIDECAR`. Mutually
+  exclusive with `--without-sidecar`.
 - `--with-telemetry` - Force-enable OpenTelemetry instrumentation of outbound
   `requests`/`httpx` calls, even if no `OTEL_EXPORTER_OTLP_ENDPOINT` is
   configured yet (logs a warning in that case). Not normally needed:

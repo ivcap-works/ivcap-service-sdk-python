@@ -126,3 +126,86 @@ def test_without_sidecar_flag_disables_delivery(
 
     assert called is False
     assert is_sidecar_delivery_disabled() is True
+
+
+@pytest.mark.parametrize("file_flag", ["--request-file", "--test-file"])
+@pytest.mark.parametrize("disable_env", [False, True])
+def test_with_sidecar_delivers_events_and_result(
+    tmp_path, monkeypatch: pytest.MonkeyPatch, capsys, file_flag, disable_env
+):
+    monkeypatch.setenv("IVCAP_BASE_URL", "http://ivcap.local")
+    if disable_env:
+        monkeypatch.setenv("IVCAP_WITHOUT_SIDECAR", "1")
+    else:
+        monkeypatch.delenv("IVCAP_WITHOUT_SIDECAR", raising=False)
+    job_file = tmp_path / "job.json"
+    content = {"value": "hello"}
+    if file_flag == "--test-file":
+        content = {
+            "id": "urn:ivcap:job:test-1",
+            "in-content-type": "application/json",
+            "in-content": content,
+        }
+    job_file.write_text(json.dumps(content))
+    posts = []
+
+    class Response:
+        def raise_for_status(self):
+            pass
+
+    def fake_post(*args, **kwargs):
+        posts.append(kwargs)
+        return Response()
+
+    monkeypatch.setattr(ivcap_mod.httpx, "post", fake_post)
+    monkeypatch.setattr(
+        "sys.argv", ["batch_service.py", file_flag, str(job_file), "--with-sidecar"]
+    )
+    service = Service(
+        name="Test Service",
+        contact=ServiceContact(name="Test", email="test@example.com"),
+    )
+    start_batch_service(service, _worker)
+
+    assert is_sidecar_delivery_disabled() is False
+    assert len(posts) == 3  # two step events and the result
+    assert "/events/" in posts[0]["url"]
+    assert "/events/" in posts[1]["url"]
+    assert "/results/" in posts[2]["url"]
+    assert posts[2]["content"] == '{"value":"HELLO"}'
+    assert json.loads(capsys.readouterr().out)["value"] == "HELLO"
+
+
+def test_with_sidecar_requires_url(tmp_path, monkeypatch: pytest.MonkeyPatch, capsys):
+    monkeypatch.delenv("IVCAP_BASE_URL", raising=False)
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "batch_service.py",
+            "--request-file",
+            str(tmp_path / "req.json"),
+            "--with-sidecar",
+        ],
+    )
+    service = Service(
+        name="Test Service",
+        contact=ServiceContact(name="Test", email="test@example.com"),
+    )
+    with pytest.raises(SystemExit) as exc:
+        start_batch_service(service, _worker)
+    assert exc.value.code == 2
+    assert "--with-sidecar requires IVCAP_BASE_URL" in capsys.readouterr().err
+
+
+def test_sidecar_flags_are_mutually_exclusive(monkeypatch: pytest.MonkeyPatch, capsys):
+    monkeypatch.setattr(
+        "sys.argv", ["batch_service.py", "--with-sidecar", "--without-sidecar"]
+    )
+    service = Service(
+        name="Test Service",
+        contact=ServiceContact(name="Test", email="test@example.com"),
+    )
+    with pytest.raises(SystemExit) as exc:
+        start_batch_service(service, _worker)
+    assert exc.value.code == 2
+    assert "not allowed with argument" in capsys.readouterr().err

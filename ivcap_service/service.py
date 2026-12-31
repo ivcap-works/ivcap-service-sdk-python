@@ -381,7 +381,8 @@ def start_batch_service(
         help="Print tool description to stdout",
     )
     add_job_file_arguments(parser)
-    parser.add_argument(
+    sidecar_group = parser.add_mutually_exclusive_group()
+    sidecar_group.add_argument(
         "--without-sidecar",
         action="store_true",
         help=(
@@ -390,6 +391,14 @@ def start_batch_service(
             "local testing (typically together with --test-file) without a "
             "reachable IVCAP_BASE_URL/sidecar. Can also be set via the "
             "IVCAP_WITHOUT_SIDECAR environment variable."
+        ),
+    )
+    sidecar_group.add_argument(
+        "--with-sidecar",
+        action="store_true",
+        help=(
+            "Deliver events and results to the sidecar, even with --request-file "
+            "or IVCAP_WITHOUT_SIDECAR set. Requires IVCAP_BASE_URL."
         ),
     )
 
@@ -420,12 +429,17 @@ def start_batch_service(
         "on",
     )
     job_opts = JobFileOptions.from_args(parser, args)
-    # A plain `--request-file` run is purely local: never talk to a sidecar.
-    if args.without_sidecar or env_without_sidecar or job_opts.is_plain_request:
+    if args.with_sidecar and get_ivcap_url() is None:
+        parser.error("--with-sidecar requires IVCAP_BASE_URL")
+    # Explicit CLI preference takes precedence over the environment and local default.
+    disable_sidecar = not args.with_sidecar and (
+        args.without_sidecar or env_without_sidecar or job_opts.is_plain_request
+    )
+    set_sidecar_delivery_disabled(disable_sidecar)
+    if disable_sidecar:
         logger.info(
             "without-sidecar set - events/results will not be delivered to the sidecar"
         )
-        set_sidecar_delivery_disabled(True)
 
     # Optional OpenObserve reporting (logs + metrics) via OTLP/HTTP.
     # This is env-driven and non-breaking if not configured.
@@ -456,7 +470,9 @@ def start_batch_service(
             job_id = job.get("id", "unknown_job_id")
             with _job_span(job_id, _get_service_id()):
                 res = do_job(job, svc_ctxt)
-            if not job_opts.is_plain_request and get_ivcap_url() is not None:
+            if (
+                not job_opts.is_plain_request or args.with_sidecar
+            ) and get_ivcap_url() is not None:
                 result = verify_result(res, job_id, logger)
                 push_result(result, job_id, None)
             return res

@@ -128,7 +128,7 @@ def test_test_file_missing_key_is_reported_not_raised(tmp_path, monkeypatch, cap
     assert "in-content-type" in json.loads(capsys.readouterr().out)["error"]
 
 
-def test_request_file_never_contacts_sidecar(tmp_path, monkeypatch):
+def test_request_file_does_not_contact_sidecar_by_default(tmp_path, monkeypatch):
     import ivcap_service.ivcap as ivcap_mod
 
     monkeypatch.setattr(
