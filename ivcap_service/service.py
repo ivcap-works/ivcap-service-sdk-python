@@ -346,15 +346,6 @@ def start_batch_service(
             `--without-telemetry` CLI flags, which take precedence over
             this parameter.
     """
-    if os.getenv("IS_NEXTFLOW_PROCESS") == "1":
-        if len(sys.argv) < 2:
-            raise ValueError("IS_NEXTFLOW_PROCESS=1 requires a command to execute")
-        # The launched command may call back into this service. Do not re-exec
-        # its arguments when it does.
-        child_env = os.environ.copy()
-        child_env.pop("IS_NEXTFLOW_PROCESS", None)
-        os.execvpe(sys.argv[1], sys.argv[1:], child_env)
-
     logger = getLogger("server")
 
     parser = argparse.ArgumentParser(description=service_description.name)
