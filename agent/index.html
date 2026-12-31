@@ -2288,6 +2288,12 @@ HTTP instrumentation while still exporting logs/metrics via OpenObserve, or
 - Instruments HTTP requests/responses
 - Records execution duration and errors</p>
 <h3 id="custom-arguments">Custom Arguments<a class="headerlink" href="#custom-arguments" title="Permanent link">&para;</a></h3>
+<p>For a runtime built on this SDK, use <code>ServiceArgumentParser</code>,
+<code>add_common_arguments(parser)</code> and <code>resolve_common_options(parser, args)</code>
+to share job-file, telemetry and sidecar flags with batch services.
+Use <code>CommonOptions.deliver_result</code> when deciding whether to push a one-shot
+result. The parser includes service and SDK versions in CLI error output;
+pass <code>runtime_name</code> and <code>runtime_version</code> to include a wrapper SDK version as well.</p>
 <p>Add custom command-line arguments:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">add_custom_args</span><span class="p">(</span><span class="n">parser</span><span class="p">):</span>
 <a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--custom-option&#39;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Custom option&#39;</span><span class="p">)</span>

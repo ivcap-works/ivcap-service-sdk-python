@@ -3176,6 +3176,12 @@ combined with <code>--test-file</code>) without a reachable <code>IVCAP_BASE_URL
 <p>Explicitly deliver events and results to the sidecar, including with
 <code>--request-file</code> or <code>IVCAP_WITHOUT_SIDECAR</code> set. Requires <code>IVCAP_BASE_URL</code>;
 cannot be combined with <code>--without-sidecar</code>.</p>
+<p>For runtimes built on this SDK, <code>ServiceArgumentParser</code>, <code>add_common_arguments</code>
+and <code>resolve_common_options</code> provide the shared job-file, telemetry and sidecar
+CLI contract. The runtime must call the shared helpers and use
+<code>CommonOptions.deliver_result</code> when publishing a one-shot job result. CLI
+errors from <code>ServiceArgumentParser</code> include the service version, the
+<code>ivcap-service</code> version and (if supplied) the outer runtime version.</p>
 <h2 id="networking-proxying">Networking / Proxying<a class="headerlink" href="#networking-proxying" title="Permanent link">&para;</a></h2>
 <p>The SDK can patch outbound <code>requests</code>/<code>httpx</code> calls made from inside your
 worker function to propagate job context and, optionally, route external
